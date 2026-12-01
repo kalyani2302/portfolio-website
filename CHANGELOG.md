@@ -277,6 +277,11 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - The awake flamingo has a speech bubble instead, "I've got a story to tell!", with a tail pointing to its beak. It links to `/flamingo-story`.
 - The text in the bubbles isn't underlined. The speech bubble's text is terracotta to show that it's a link.
 
+### 39. Home header line and dropdowns
+
+- On the home page only, removed the line that appeared under the header when scrolling, as it cut through the watercolour. Content now fades out softly as it passes under the header.
+- On the home page only, made the Work and About dropdowns see-through, so the watercolour shows behind them. A slight blur keeps them easy to read.
+
 ## Still to do
 
 **Content from Kalyani**

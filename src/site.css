@@ -329,14 +329,26 @@ html { scroll-padding-top: 73px; } /* in-page jumps land below the header */
 }
 /* The introduction sits on top of the watercolour */
 .hero { position: relative; background: transparent; }
-/* At the top of the page the header is clear, so the watercolour behind it is one unbroken piece
-   (two pieces can show a hairline between them at some zoom levels). Once scrolled, the header
-   turns solid to hide the text beneath it and shows its own matching piece; its rule marks the
-   edge. The switch is instant, so nothing shows through partway. */
-.kw-nav.site-nav--wash { transition: none; }
-.kw-nav.site-nav--wash:not(.is-scrolled) { background: transparent; }
-.nav-wash { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+/* On Home the header has no ground or rule of its own, so nothing cuts through the watercolour.
+   Once scrolled, .nav-wash hides the content passing beneath it: a solid ground with its own
+   matching piece of watercolour. Its bottom edge fades out, so content softly disappears under the
+   header, and there's no edge to show up as a hairline at some zoom levels. */
+.kw-nav.site-nav--wash, .kw-nav.site-nav--wash.is-scrolled { background: transparent; border-bottom-color: transparent; transition: none; }
+.nav-wash {
+  --edge: linear-gradient(to bottom, #000 calc(100% - 24px), transparent);
+  position: absolute; inset: 0 0 -16px; z-index: -1; overflow: hidden; pointer-events: none;
+  background: var(--background);
+  -webkit-mask-image: var(--edge);
+  mask-image: var(--edge);
+}
 .site-nav--wash:not(.is-scrolled) .nav-wash { visibility: hidden; }
+/* Home's dropdowns let the watercolour show through. The blur keeps them readable when they open
+   over the logo or text. */
+.site-nav--wash .nav-menu {
+  background: color-mix(in srgb, var(--background) 40%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
 
 /* ---- Home footer: contact links set in painted water ---- */
 /* Edge to edge and flush with the bottom of the page. The image has a clear background. On narrower
