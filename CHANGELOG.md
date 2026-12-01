@@ -302,6 +302,13 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - Made both flamingos 20% bigger on every screen size, and moved their feet slightly lower in the water to clear the lily pad. The bubbles are the same size and stay level with the awake flamingo's beak.
 - Added space above the water so the flamingo and its bubbles stay clear of the introduction: 60px on phones (was 24px), and 40px on tablets and small windows (was none).
 
+### 44. Agninidra project added from PDF
+
+- Added the project **Agninidra**, with the subheading **Weave Design**. It's the first project under Weave Design.
+- Its 10 PDF pages appear as a scrolling sequence at `/work/textile/agninidra`, in the same format as the other projects.
+- Added page descriptions and the PDF's text for screen readers.
+- The year (2026) is a placeholder until confirmed.
+
 ## Still to do
 
 **Content from Kalyani**
@@ -310,8 +317,8 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - [ ] Add the LinkedIn profile once it's created.
 - [ ] Replace the placeholder philosophy quote and text on About Me.
 - [ ] Add Fashion Communication projects (there are none yet).
-- [ ] Add Weave Design and Craft and Research projects (there are none yet).
-- [ ] Confirm the project years for Saisei, Gulmohar and Quiet Fields.
+- [ ] Add Craft and Research projects (there are none yet).
+- [ ] Confirm the project years for Saisei, Gulmohar, Quiet Fields and Agninidra.
 - [ ] Confirm that +91 is the right country code for the phone number.
 
 **Design**

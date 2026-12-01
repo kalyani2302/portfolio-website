@@ -167,6 +167,39 @@ export const projects = [
       "Three photos of the model by the sea: the patchwork side from the back, the indigo khadi side from the front, and the patchwork side from the front.",
     ],
   },
+  {
+    slug: "agninidra",
+    mode: "textile",
+    category: "weave-design",
+    title: "Agninidra",
+    subtitle: "Weave Design",
+    year: "2026", // PLACEHOLDER — confirm year
+    summary: "Handwoven swatches that follow a volcano from silent pressure to fire, cooled ash and new life.",
+    intro:
+      "Agninidra (अग्निनिद्रा), the slumber of fire, follows a volcano as pressure gathers in silence, bursts into fire and settles into warm earth. Its woven swatches echo that rhythm of tension, release and quiet becoming, as new life slowly unfolds from the cooled ash.",
+    facts: [
+      ["Domain", "Weave Design"],
+      ["Collection", "8 swatches, 6 × 6 inches each"],
+      ["Weaves", "Plain, herringbone, honeycomb, basket, sateen, twill and experimental"],
+      ["Material", "Cotton and acrylic yarns"],
+      ["Loom", "Ashford desktop loom"],
+      ["Year", "2026"], // PLACEHOLDER — confirm year
+    ],
+    // Scrolling pages made from the project PDF (npm run pages -- <pdf> agninidra), one description per page.
+    pages: "agninidra",
+    pageAlts: [
+      "Title page: Agninidrā, The Slumber of Fire, with the title in bold red Hindi lettering above a short text about a volcano's journey.",
+      "Mood board on dark blue: glowing lava, cracked volcanic rock, plants growing from it, dark woven textiles, hanging dyed yarns, and six colour swatches in black, red, orange, yellow, beige and grey-purple.",
+      "Experimental swatch: textured bands of maroon, yellow, orange, brown and pale blue-green, with six colour swatches and a photo of lava meeting the sea. Shown on an armchair, high-top shoes and a rug.",
+      "Plain weave: a checked swatch in red, orange, blue, yellow, maroon and black, with six colour swatches, a lava photo, a weave diagram and technical details. Shown on a handbag and a corset top.",
+      "Herringbone weave: bands of red, yellow, black and white with a zigzag texture, with six colour swatches, a photo of lava meeting the sea, a weave diagram and technical details. Shown on a backpack, a throw and ankle boots.",
+      "Regular honeycomb: bands of red, black, yellow and white with a raised texture, with six colour swatches, a photo of volcanic textures, a weave diagram and technical details. Shown on heeled shoes and a scarf worn by a model.",
+      "Basket weave: bands of yellow, orange, blue, purple and deep red, with six colour swatches, a photo of a plant growing from volcanic rock, a weave diagram and technical details. Shown on loafers and a round pouffe.",
+      "Sateen weave: smooth and braided bands of yellow, black, orange and beige, with four colour swatches, a photo of a golden lava flow, a weave diagram and technical details. Shown on slingback heels and a denim jacket worn by a model.",
+      "Second swatch titled Regular honeycomb: cream bands with yellow and black lines, a multicoloured patterned band and thick braided beige rows, with four colour swatches, a photo of sunrise or sunset over rock, a weave diagram and technical details. Shown on a wall hanging and a pet bed with a sleeping cat.",
+      "Twill weave variation: bands of brown, yellow and white around a pale diamond-patterned centre, with four colour swatches, a photo of orange flowers against a black-and-white background, a weave diagram and technical details. Shown on two cushions.",
+    ],
+  },
 ];
 
 export { STAGES };
