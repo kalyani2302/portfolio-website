@@ -309,6 +309,13 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - Added page descriptions and the PDF's text for screen readers.
 - The year (2026) is a placeholder until confirmed.
 
+### 45. Jhappi project added from PDF
+
+- Added the project **Jhappi**, with the subheading **Fabric Manipulation**, under Surface Design.
+- Its 6 PDF pages appear as a scrolling sequence at `/work/textile/jhappi`, in the same format as the other projects.
+- Added page descriptions and the PDF's text for screen readers.
+- The year (2026) is a placeholder until confirmed.
+
 ## Still to do
 
 **Content from Kalyani**
@@ -318,7 +325,7 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - [ ] Replace the placeholder philosophy quote and text on About Me.
 - [ ] Add Fashion Communication projects (there are none yet).
 - [ ] Add Craft and Research projects (there are none yet).
-- [ ] Confirm the project years for Saisei, Gulmohar, Quiet Fields and Agninidra.
+- [ ] Confirm the project years for Saisei, Gulmohar, Quiet Fields, Agninidra and Jhappi.
 - [ ] Confirm that +91 is the right country code for the phone number.
 
 **Design**

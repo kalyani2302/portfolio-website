@@ -168,6 +168,34 @@ export const projects = [
     ],
   },
   {
+    slug: "jhappi",
+    mode: "textile",
+    category: "surface-design",
+    title: "Jhappi",
+    subtitle: "Fabric Manipulation",
+    year: "2026", // PLACEHOLDER — confirm year
+    summary: "Breathable, block-printed cotton petwear, with matching pieces for pets and their people.",
+    intro:
+      "Jhappi captures the warm, heartfelt welcome pets give us when we come home. This comfort-focused petwear brand uses pure cotton and handcrafted Indian textiles to suit India's hot climate, with coordinated pieces for pets and their people. It was created in memory of the designer's own pets, who modelled the collection.",
+    facts: [
+      ["Domain", "Fabric Manipulation"],
+      ["Products", "Petwear and matching pieces for people"],
+      ["Material", "Pure cotton, handcrafted Indian textiles"],
+      ["Technique", "Block printing"],
+      ["Year", "2026"], // PLACEHOLDER — confirm year
+    ],
+    // Scrolling pages made from the project PDF (npm run pages -- <pdf> jhappi), one description per page.
+    pages: "jhappi",
+    pageAlts: [
+      "Title page: the Jhappi logo in coral with the line “for the ones who wait for you..”, above text about the project, framed by pink borders of cherries.",
+      "Mood board: two dogs greeting a newborn baby, two paws resting in a person's hand, people hugging and holding dogs, and soft folds of golden-beige fabric, above a short text about the project.",
+      "Inspiration board: block-printed fabrics and cushions, printing blocks, a hand block printing fabric, blue checked fabric, summer sunlight, a hand resting on a dog, a dog in a green coat, a person and dog in matching red checks, cream fabric, and an illustration of a child hugging a dog and a cat.",
+      "Colour board: five Pantone colours in red, golden tan, peach, sage green and blue, surrounded by photos of block-printed fabrics and hands block printing.",
+      "Final products: three photos of Dalmatians in block-printed petwear with ruffles and bows. In the middle photo, a person sits between two dogs with their back to the camera, wearing a large red-and-cream printed hair bow that matches one dog's collar. Text below says the project was made in memory of the designer's pets.",
+      "Five photos of Dalmatians in yellow, red and turquoise block-printed headscarves, neckwear and ruffled outfits, with people petting and playing with them. One person wears a matching red and yellow printed headscarf, and another wears a red-and-cream printed hair bow.",
+    ],
+  },
+  {
     slug: "agninidra",
     mode: "textile",
     category: "weave-design",
