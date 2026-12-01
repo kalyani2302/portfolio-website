@@ -109,9 +109,10 @@ a.work-head { display: flex; align-items: center; text-decoration: none; }
 .work-card:focus-visible { border-color: var(--terracotta); transform: scale(1.02); }
 .work-card:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 .work-card .kw-eyebrow { margin-bottom: var(--space-2); }
-.work-card__title { font-family: var(--font-display); font-size: 32px; line-height: 40px; font-weight: 400; }
+/* The name is in Playfair italic; the subheading is in Futura, the same size as the year */
+.work-card__title { font-family: var(--font-accent); font-style: italic; font-size: 32px; line-height: 40px; font-weight: 400; }
 .work-card__name { display: block; }
-.work-card__sub { display: block; margin-top: var(--space-1); font-size: 22px; line-height: 30px; }
+.work-card__sub { display: block; margin-top: var(--space-1); font-family: var(--font-display); font-style: normal; font-size: 12px; line-height: 16px; }
 .work-card__desc { max-width: var(--text-measure); font-size: 19px; line-height: 30px; }
 .work-empty { padding: var(--space-5) 0; }
 
@@ -316,15 +317,27 @@ html { scroll-padding-top: 73px; } /* in-page jumps land below the header */
   .nav-logo img { height: 40px; }
 }
 
-/* ---- Home: watercolour across the top quarter of the screen ---- */
-/* It scrolls away with the page and fades out, so it melts into whatever the background colour is. */
+/* ---- Home: watercolour behind the header and the "Welcome to Karwaan" line ---- */
+/* Full strength down to the bottom of that line, then it fades out, so it melts into whatever
+   the background colour is. It scrolls away with the page. */
 .home-wash {
+  --wash-line: calc(var(--nav-h) + var(--space-8) + 16px); /* header + .hero's top padding + the line itself */
+  --wash-fade: 144px; /* ends before the introduction's paragraphs */
+  --wash-mask: linear-gradient(to bottom,
+    #000 var(--wash-line),
+    rgba(0, 0, 0, .74) calc(var(--wash-line) + var(--wash-fade) * .25),
+    rgba(0, 0, 0, .4) calc(var(--wash-line) + var(--wash-fade) * .5),
+    rgba(0, 0, 0, .12) calc(var(--wash-line) + var(--wash-fade) * .78),
+    transparent);
   position: absolute; top: 0; left: 0; right: 0;
-  height: 25vh; height: 25svh;
+  height: calc(var(--wash-line) + var(--wash-fade));
   background: url("./assets/home/watercolour.webp") center top / cover no-repeat;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, .86) 25%, rgba(0, 0, 0, .5) 55%, rgba(0, 0, 0, .16) 80%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, .86) 25%, rgba(0, 0, 0, .5) 55%, rgba(0, 0, 0, .16) 80%, transparent 100%);
+  -webkit-mask-image: var(--wash-mask);
+  mask-image: var(--wash-mask);
   pointer-events: none;
+}
+@media (max-width: 640px) {
+  .home-wash { --wash-line: calc(var(--nav-h) + var(--space-7) + 16px); }
 }
 /* The introduction sits on top of the watercolour */
 .hero { position: relative; background: transparent; }

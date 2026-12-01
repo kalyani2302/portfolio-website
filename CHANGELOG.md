@@ -203,9 +203,19 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 
 ### 26. Watercolour on the home page
 
-- Added Kalyani's pink and peach watercolour across the top quarter of the screen, on the home page only.
+- Added Kalyani's pink and peach watercolour across the top quarter of the screen, on the home page only. *(Later extended, see 27.)*
 - It fades smoothly into the background colour and scrolls away with the page.
 - The header shows a matching piece that moves with the page, so there's no visible edge between them.
+
+### 27. Watercolour extended
+
+- The watercolour now stays at full strength down to the "Welcome to Karwaan" line, then fades out before the introduction's paragraphs.
+- The fade follows that line's position on computers, tablets and phones, instead of being a quarter of the screen.
+
+### 28. Project card fonts swapped
+
+- On all Work page cards, the project name is now in Playfair italic and the subheading is in Futura.
+- The subheading is now 12px, the same size as the year. The colours are unchanged.
 
 ## Still to do
 
