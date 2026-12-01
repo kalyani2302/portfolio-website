@@ -5,18 +5,21 @@
    the painting is 801 wide and 607 tall, and starts 132 off the left edge of the page. Measured
    from the left edge of the page, the tip of the beak is at 427 and the front of the head at 494.
    The tip of the beak is 451 below the top of the painting. */
+.story, .story-wash { /* .story-wash is the header's own piece of the painting */
+  --s: .1193vw;
+  --art-top: calc(var(--nav-h) + var(--space-3)); /* from the top of the screen */
+}
 .story {
   --aqua: #0e5c6b; /* a deep version of the painted water's aqua */
   --edge: var(--space-3);
-  --s: .1193vw;
   --beak-x: calc(var(--s) * 427);
-  --art-top: calc(var(--nav-h) + var(--space-3)); /* from the top of the screen */
   position: relative; overflow: hidden;
   margin-top: calc(var(--nav-h) * -1); /* starts behind the header */
   min-height: calc(var(--art-top) + var(--s) * 607 + var(--space-5)); /* fits the painting; the story can make it taller */
 }
-/* The header is see-through until the page is scrolled, so the flamingo shows behind it */
-body:has(.story) .kw-nav.site-nav:not(.is-scrolled) { background: transparent; }
+/* The header works like Home's (see .site-nav--wash in site.css). This lines its piece of the
+   painting up with the page's. */
+.story-wash { position: absolute; top: 0; left: 0; right: 0; }
 
 .story__art {
   position: absolute; top: var(--art-top); left: calc(var(--s) * -132);
@@ -63,7 +66,7 @@ body:has(.story) .kw-nav.site-nav:not(.is-scrolled) { background: transparent; }
    head. It starts near the top of the screen. If that would put the beak more than 60% of the way
    down, it moves up further, hiding a little of its back (45 at most). */
 @media (min-width: 521px) {
-  .story {
+  .story, .story-wash {
     --s: calc(40vw / 494);
     --art-top: max(var(--s) * -45, min(var(--space-2), 60svh - var(--s) * 451));
   }

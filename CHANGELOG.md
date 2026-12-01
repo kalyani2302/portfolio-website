@@ -23,6 +23,8 @@ Changes are listed in the order they were made, oldest first. Some early decisio
 
 The header has **Kalyani Jakhete** on the left, and **Home**, **Work** (Textile Design, Fashion Communication), **About** (About Me, CV) and **Contact** on the right. It stays on screen while scrolling. Phones use the same one-line layout, with slightly smaller text. The Karwaan logo appears only on the home page.
 
+The footer has the email, phone and Instagram links. On Home and About Me they're set in painted water, with a different painting on each page. On every other page they sit below a trail of flamingo footprints, with the copyright line.
+
 The project head bar is fully persistent on the Work pages. On project pages it hides when you scroll down and returns when you scroll up.
 
 ## Change history
@@ -262,7 +264,7 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - On the home page only, removed the footer's divider line and copyright line.
 - Moved the email, phone and Instagram links into the painted water, to the left of the lotuses. On phones, the water continues below the lotuses and the links sit there.
 - These links are charcoal on the home page, because terracotta is hard to read against the water.
-- All other pages keep the same footer: divider line, terracotta links and copyright line.
+- All other pages keep the same footer: divider line, terracotta links and copyright line. *(Divider line later replaced, see 54. About Me later changed, see 55.)*
 
 ### 37. Flamingo in the home footer
 
@@ -366,7 +368,7 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - Put "I'm a traveller." on its own line in larger Playfair Display. It uses semi-bold italic (600), the boldest Playfair on the site.
 - On screens at least 521px wide, the flamingo now takes up 40% of the screen's width, from the left edge to the front of its head. This makes it bigger on laptops, but smaller on tablets and small windows. On phones, it's still about 59%.
 - On the same screens, moved the flamingo up behind the header. On shorter screens, it moves up further and hides a little of its back, so there's more room for the story. The beak's position now depends on the screen's shape, instead of always being 54% of the way down on laptops.
-- On this page, the header is see-through until the page is scrolled. On phones, the flamingo still starts below it.
+- On this page, the header is see-through until the page is scrolled. On phones, the flamingo still starts below it. *(Header later changed, see 53.)*
 - The story still starts at the beak, but its lines now follow the curve of the water, moving further left until they reach the normal left edge. The water fades out along the same curve.
 - *("I'm a traveller." and paragraph spacing later changed, see 52.)*
 
@@ -375,6 +377,27 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - "I'm a traveller." is now the same size as the rest of the story, in regular-weight Playfair italic instead of larger semi-bold italic. It's still on its own line.
 - Added a full line of space between paragraphs, so each one stands apart: about 24–27px on screens at least 861px wide, and 22px on smaller screens (was 8px).
 - On screens at least 861px wide, "you at the next stop!" stays together, so that paragraph doesn't end with just a word or two on its last line.
+
+### 53. Story page header matches Home
+
+- On `/flamingo-story`, the header now works like the one on Home. Removed the line that appeared under it when scrolling.
+- The flamingo now stays visible through the header as the page scrolls, instead of being cut off by a solid band. The story's text fades out softly as it passes under the header.
+- The Work and About dropdowns on this page are see-through with a slight blur, as on Home.
+- On this page and Home, fixed a thin sliver of text that could show along the top edge of the screen at some zoom levels.
+
+### 54. Flamingo footprint divider
+
+- Replaced the line above the footer with a trail of watercolour flamingo footprints, on every page except Home. Home's footer is unchanged. *(About Me later changed, see 55.)*
+- Removed the image's cream background. The footprints are slightly see-through, so each page's own background colour shows through.
+- The trail is as wide as the old line. It shows 15 footprints on laptops, 10 on screens up to 960px wide and 7 on phones, so they don't get tiny. None are cut off.
+
+### 55. About Me footer set in water
+
+- Gave About Me a footer like Home's, using a new painting with lotuses at both ends. The contact links are set in the water, and there's no divider or copyright line. The flamingo stays only on Home.
+- The links are centred in the clear water between the lotuses. They're charcoal, as on Home.
+- Removed the painting's white background and trimmed the thin ends of the water, so it runs from edge to edge.
+- On screens up to 720px wide, the larger lotus and its bud are on top. A second stretch of the same water below holds the links.
+- Added 40px between the philosophy section and the footer, so the flower bud has some space above it.
 
 ## Still to do
 
@@ -390,7 +413,6 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 
 **Design**
 - [ ] Add project images to the cards (Phase 2).
-- [ ] Decide whether the footsteps should return somewhere on the site.
 
 **Before publishing**
 - [ ] Replace the Futura font files with a licensed web version, or remove them so Jost takes over.

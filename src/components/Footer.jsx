@@ -19,8 +19,10 @@ function FooterLinks() {
 }
 
 export default function Footer() {
+  const pathname = useLocation().pathname.replace(/(.)\/$/, "$1"); // ignores a "/" at the end
+
   // Home: just the contact links and the flamingo, set in painted water along the bottom edge of the page.
-  if (useLocation().pathname === "/") {
+  if (pathname === "/") {
     return (
       <footer className="water-footer">
         <FooterLinks />
@@ -29,7 +31,16 @@ export default function Footer() {
     );
   }
 
-  // Every other page: a divider line, the contact links and the copyright line.
+  // About Me: like Home's, with its own painting and no flamingo.
+  if (pathname === "/about/me") {
+    return (
+      <footer className="water-footer water-footer--about">
+        <FooterLinks />
+      </footer>
+    );
+  }
+
+  // Every other page: a trail of flamingo footprints as the divider (in site.css), the contact links and the copyright line.
   return (
     <footer className="site-footer">
       <div className="site-footer__inner">

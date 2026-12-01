@@ -1,19 +1,18 @@
 import drinking from "./drinking.webp";
 import "./story.css";
 
+// The painting. SiteNav draws the matching piece inside the header.
+export function StoryArt({ alt }) {
+  return <img className="story__art" src={drinking} width="1168" height="885" alt={alt} />;
+}
+
 // The flamingo drinks at the left edge of the page. Its story starts at its beak, follows the curve
 // of the water, and moves to the left edge of the page once the water ends. The layout is in story.css.
 export default function FlamingoStory() {
   return (
     <section className="story">
       <h1 className="sr-only">Why the flamingo?</h1>
-      <img
-        className="story__art"
-        src={drinking}
-        width="1168"
-        height="885"
-        alt="Watercolour of a flamingo standing on one leg in rippling water, bending down to drink."
-      />
+      <StoryArt alt="Watercolour of a flamingo standing on one leg in rippling water, bending down to drink." />
       <div className="story__text">
         <p>
           Hello there! <br />

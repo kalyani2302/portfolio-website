@@ -167,7 +167,19 @@ a.work-head { display: flex; align-items: center; text-decoration: none; }
 
 /* ---- Footer ---- */
 .site-footer { padding: 0 var(--space-5) var(--space-5); }
-.site-footer__inner { max-width: var(--container-max); margin: 0 auto; border-top: 1px solid var(--sage-green); padding-top: var(--space-4); display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-3) var(--space-5); font-size: 14px; line-height: 22px; }
+.site-footer__inner { max-width: var(--container-max); margin: 0 auto; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-3) var(--space-5); font-size: 14px; line-height: 22px; }
+/* A trail of flamingo footprints divides the footer from the page. The image is 1534 × 73, with 15
+   footprints and a clear background. --trail is how much of its width to show. Smaller screens show
+   fewer footprints, so they don't get tiny. Each value ends in a gap, so none are cut off. */
+.site-footer__inner::before {
+  --trail: 1534; /* all 15 */
+  content: ""; flex: 0 0 100%;
+  aspect-ratio: var(--trail) / 73;
+  margin-bottom: calc(var(--space-4) - var(--space-3)); /* with the row gap, --space-4 above the links */
+  background: url("./assets/footer/footprints.webp") left top / calc(153400% / var(--trail)) auto no-repeat;
+}
+@media (max-width: 960px) { .site-footer__inner::before { --trail: 1002; } } /* 10 footprints */
+@media (max-width: 640px) { .site-footer__inner::before { --trail: 699; } } /* 7 footprints */
 .site-footer__links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
 .site-footer__note { margin-left: auto; }
 
@@ -331,21 +343,23 @@ html { scroll-padding-top: 73px; } /* in-page jumps land below the header */
 }
 /* The introduction sits on top of the watercolour */
 .hero { position: relative; background: transparent; }
-/* On Home the header has no ground or rule of its own, so nothing cuts through the watercolour.
-   Once scrolled, .nav-wash hides the content passing beneath it: a solid ground with its own
-   matching piece of watercolour. Its bottom edge fades out, so content softly disappears under the
-   header, and there's no edge to show up as a hairline at some zoom levels. */
+/* On Home and the flamingo's story page, the header has no ground or rule of its own, so nothing
+   cuts through the painting. Once scrolled, .nav-wash hides the content passing beneath it: a solid
+   ground with its own matching piece of the painting. Its bottom edge fades out, so content softly
+   disappears under the header. That, and starting 2px above the screen, leaves no edge to show up
+   as a hairline at some zoom levels. */
 .kw-nav.site-nav--wash, .kw-nav.site-nav--wash.is-scrolled { background: transparent; border-bottom-color: transparent; transition: none; }
 .nav-wash {
   --edge: linear-gradient(to bottom, #000 calc(100% - 24px), transparent);
-  position: absolute; inset: 0 0 -16px; z-index: -1; overflow: hidden; pointer-events: none;
+  position: absolute; inset: -2px 0 -16px; z-index: -1; overflow: hidden; pointer-events: none;
   background: var(--background);
   -webkit-mask-image: var(--edge);
   mask-image: var(--edge);
 }
+.nav-wash > div { top: 2px; } /* makes up for those 2px, so the painting still lines up */
 .site-nav--wash:not(.is-scrolled) .nav-wash { visibility: hidden; }
-/* Home's dropdowns let the watercolour show through. The blur keeps them readable when they open
-   over the logo or text. */
+/* Their dropdowns let the painting show through. The blur keeps them readable when they open over
+   the logo, the flamingo or text. */
 .site-nav--wash .nav-menu {
   background: color-mix(in srgb, var(--background) 40%, transparent);
   -webkit-backdrop-filter: blur(6px);
@@ -381,4 +395,27 @@ html { scroll-padding-top: 73px; } /* in-page jumps land below the header */
 }
 @media (max-width: 640px) {
   .water-footer { padding-left: var(--space-3); padding-right: var(--space-3); }
+}
+
+/* ---- About Me footer: the same, with its own painting ---- */
+/* This water has lotuses at both ends, so the links are centred in the clear water between them.
+   The whole painting always shows, at its own shape. */
+.water-footer.water-footer--about {
+  --water-h: 9.94vw; /* the image's own shape (1530 × 152) */
+  justify-content: center;
+  margin-top: var(--space-5); /* space between the page's last section and the flower bud */
+  background: url("./assets/footer/lotus-water-about.webp") center bottom / 100% auto no-repeat;
+}
+.water-footer--about .site-footer__links { justify-content: center; }
+/* Too narrow for the links to fit between the lotuses: the larger lotus is on top. Below it, a
+   second stretch of water, from the middle of the same painting, holds the links. It grows with
+   the screen, so the lotuses and lily pads at either end stay out of view. */
+@media (max-width: 720px) {
+  .water-footer.water-footer--about {
+    --lower-h: max(104px, 19.2vw);
+    min-height: calc(72px + var(--lower-h));
+    background:
+      url("./assets/footer/lotus-water-about.webp") left top / auto 112px no-repeat,
+      url("./assets/footer/lotus-water-about.webp") 54% bottom / auto var(--lower-h) no-repeat;
+  }
 }

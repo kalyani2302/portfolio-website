@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { TextLink } from "../design-system/index.js";
 import { modes, person } from "../content.js";
+import { STORY_PATH, StoryArt } from "../flamingo/index.js";
 
 // The site header. It uses the design system's NavBar markup and classes (kw-nav…), and adds
 // menus, which NavBar doesn't support. "Work" and "About" aren't pages of their own: each opens
@@ -112,25 +113,30 @@ export default function SiteNav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // On Home, once scrolled, the header shows its own piece of the page's watercolour. Moving it
-  // with the scroll keeps the two lined up, while the header still hides the text beneath it.
+  // On Home and the flamingo's story page, once scrolled, the header shows its own piece of the
+  // page's painting. Moving it with the scroll keeps the two lined up, while the header still
+  // hides the text beneath it.
   const isHome = pathname === "/";
+  const isStory = pathname.replace(/\/$/, "") === STORY_PATH;
+  const hasWash = isHome || isStory;
   const wash = useRef(null);
   useLayoutEffect(() => {
-    if (!isHome) return;
+    if (!hasWash) return;
     const onScroll = () => {
       wash.current.style.transform = `translateY(${-Math.max(window.scrollY, 0)}px)`;
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [isHome]);
+  }, [hasWash]);
 
   return (
-    <header className={`kw-nav site-nav${isHome ? " site-nav--wash" : ""}${scrolled && !onWorkHeads ? " is-scrolled" : ""}`}>
-      {isHome && (
+    <header className={`kw-nav site-nav${hasWash ? " site-nav--wash" : ""}${scrolled && !onWorkHeads ? " is-scrolled" : ""}`}>
+      {hasWash && (
         <div className="nav-wash" aria-hidden="true">
-          <div ref={wash} className="home-wash" />
+          <div ref={wash} className={isHome ? "home-wash" : "story-wash"}>
+            {isStory && <StoryArt alt="" />}
+          </div>
         </div>
       )}
       <span className="kw-nav__brand">{person.name}</span>
