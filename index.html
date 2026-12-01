@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Karwaan — Kalyani Jakhete</title>
+    <meta name="description" content="Karwaan: the portfolio of Kalyani Jakhete, in Textile Design and Fashion Communication." />
+    <script>
+      // Inside a Work segment, apply its mode before first paint so the background doesn't flash.
+      var seg = (location.pathname + " " + location.hash).match(/(?:^|#)\/work\/(textile|fashion)(?:\/|#|\s|$)/);
+      if (seg) document.documentElement.setAttribute("data-theme", seg[1]);
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

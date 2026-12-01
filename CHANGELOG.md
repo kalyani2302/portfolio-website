@@ -1,0 +1,239 @@
+# Karwaan Website Changelog
+
+The portfolio website of Kalyani Jakhete, from the first build to now.
+
+- **Work started:** 19 November 2026
+- **Last updated:** 21 November 2026
+- **Current version:** 0.1.0 (not yet published online)
+
+Changes are listed in the order they were made, oldest first. Some early decisions were later replaced, and those entries say so.
+
+## The site today
+
+| Page | Address | What it shows |
+| --- | --- | --- |
+| Home | `/` | Greeting, personal introduction and contact details |
+| Textile Design | `/work/textile` | One project head at a time: Print Design, Surface Design, Weave Design, Craft and Research |
+| Fashion Communication | `/work/fashion` | One project head at a time: Styling, Photography, Branding, Editorial and Art Direction (placeholders for now) |
+| Project | `/work/<segment>/<project>` | Project head bar, then the project's details or its scrolling PDF pages |
+| About Me | `/about/me` | Bio and philosophy |
+| CV | `/about/cv` | CV file, once added ("My CV will be here soon" until then) |
+| Contact | `/contact` | Email, phone, Instagram and LinkedIn placeholder |
+
+The header has **Kalyani Jakhete** on the left, the **Karwaan logo** in the centre, and **Home**, **Work** (Textile Design, Fashion Communication), **About** (About Me, CV) and **Contact** on the right. It stays on screen while scrolling. On phones, the logo sits at the right of the top row, with the links below.
+
+The project head bar is fully persistent on the Work pages. On project pages it hides when you scroll down and returns when you scroll up.
+
+## Change history
+
+### 1. First build
+
+- Built the site with React and Vite, using the Karwaan design system's tokens, fonts and components.
+- Followed the design system's **Phase 1 (plain)** rules: no images, icons or decorative graphics.
+- Created pages from the sitemap: Home, Work, individual projects, About and Contact, plus a "page not found" page.
+- Added the site-wide **Textile Design / Fashion Communication** mode switch. *(Later moved, see 2.)*
+- Set up the Textile categories: Print Design, Weaving and Jacquard, Craft and Research, Textile Applications. *(Later changed, see 19.)*
+- Set up the Fashion categories: Styling, Photography, Branding, Editorial and Art Direction.
+- Added first project entries: Ankur, Vasundhara, Journey to the Moon Within, Ganga and Sashiko Reversible Jacket, plus four Fashion placeholders.
+- Gave project pages the sitemap's structure: Concept, Research, Process, Development, Final Outcome.
+- Made the layout work on tablets and phones, with keyboard focus styles and a "Skip to content" link.
+- Kept all site text in one editable file, `src/content.js`.
+
+### 2. Modes moved to Work, new landing text
+
+- Removed the mode switch from the header, so the modes exist only in the Work section.
+- Home, About and Contact now always use the default background.
+- Replaced the home introduction with Kalyani's four-paragraph text, beginning "I've flown across cities and places…".
+- Replaced the home page's mode panels with plain Work, About and Contact links. *(Later removed, see 6.)*
+- Changed the main button to "Follow my footprints". *(Later removed, see 6.)*
+
+### 3. Single-file share copy
+
+- Added `npm run build:share`, which packs the whole site into `share/Karwaan-preview.html`.
+- The file can be sent to someone and opened with a double-click, with no hosting or internet needed.
+- Moved the fonts into the source folder so they can be packed in.
+- Left the Futura font files out of the share copy because they aren't licensed to pass on. Headings there use Futura if the viewer's computer has it, otherwise Jost.
+
+### 4. Work chooser page with footsteps *(later removed, see 12)*
+
+- Turned `/work` into an "Explore my work" page with two shaped options and a trail of footsteps.
+- Gave each segment its own address: `/work/textile` and `/work/fashion`.
+- Moved projects inside their segment, for example `/work/textile/ankur`.
+- Added "Back to Textile Design" style links on project pages.
+
+### 5. Footsteps recoloured *(later removed, see 12)*
+
+- Changed the footsteps from soft pink to terracotta, matching the reference design.
+
+### 6. Home page simplified
+
+- Removed all Work references from Home: featured projects, navigation panels and the "Follow my footprints" button.
+- Home now holds only the introduction and contact details.
+- Added a shared contact list used by both Home and Contact.
+
+### 7. Real contact details
+
+- Email set to kalyanijakhete@gmail.com.
+- Phone added: 7020852707, tappable on phones and dialling with the +91 country code.
+- Instagram set to @kalyani_jakhete.
+- LinkedIn shows "Coming soon" with no link until the profile exists.
+- The footer shows email, phone and Instagram.
+
+### 8. Background colour
+
+- Changed the main background to **#FFFDFA**.
+- Changed the Textile Design pages to **#FFFDFA** as well, replacing the beige #FDF3E6.
+- Fashion Communication pages keep their mint **#F3FDF7**.
+
+### 9. Work dropdown in the header
+
+- Added a dropdown under **Work** with Textile Design and Fashion Communication.
+- Rebuilt the header inside the website, using the design system's styles, because its NavBar component has no dropdown support.
+- Fixed a small alignment issue so all nav links sit on the same line.
+
+### 10. Saisei project added from PDF
+
+- Added the project **Saisei (再生), Rebirth / Regeneration**, replacing the "Sashiko Reversible Jacket" placeholder.
+- Its 7 PDF pages now appear as a scrolling sequence at `/work/textile/saisei`.
+- Pages are converted to fast-loading web images, so visitors don't download the 12.7 MB PDF. Lower pages load only as you scroll.
+- Clicking or tapping a page opens a full-screen, high-resolution view.
+- Added page descriptions and the PDF's text for screen readers.
+- Added `npm run pages -- <file> <name>` so future PDF projects can be converted the same way.
+- This is the site's first use of imagery (design system Phase 2).
+
+### 11. Preview
+
+- Opened the live preview in the Browser pane on request. No site changes.
+
+### 12. Work landing page removed
+
+- Removed the "Explore my work" page, along with its footsteps and shaped options.
+- **Work** in the header is now only a menu leading to the two segments.
+- The menu works by mouse hover, click, keyboard and touch, so phone visitors can use it too.
+- Old `/work` links now go to Textile Design.
+- Removed the "All work" link from the segment pages.
+
+### 13. Header, footer and greeting
+
+- Greeting changed to capitals: **HI, THIS IS**.
+- Header name changed from "Karwaan" to **Kalyani Jakhete**.
+- Footer name changed from "Karwaan" to **Kalyani Jakhete**. The "© 2026 Kalyani Jakhete" line stays.
+
+### 14. Email links open a draft
+
+- Email links and "Write to me" buttons now start a new email to Kalyani.
+- On computers, a Gmail draft opens in a new tab. If the tab is blocked, the default mail app is used.
+- On phones and tablets, the device's mail app opens.
+
+### 15. About section split
+
+- Added a dropdown under **About** with **About Me** and **CV**.
+- Replaced the single About page with two pages: `/about/me` and `/about/cv`.
+- About Me holds the bio and philosophy.
+- The CV page is ready to show a PDF or image, with enlarging. The old typed placeholder CV was removed.
+- Old `/about` links now go to About Me.
+- The conversion command now accepts PNG, JPG and WebP as well as PDF.
+
+### 16. Typography refinements
+
+- Header name set to bold at 15px, the same size as the nav links.
+- "HI, THIS IS" made smaller than the name: 32px against 64px on desktop, 24px against 44px on phones.
+
+### 17. Persistent top nav
+
+- The top nav now stays visible while scrolling on every page.
+- A thin soft-pink line appears beneath it once the page is scrolled.
+- Category links now stop just below the bar so headings aren't hidden. *(Those links were later replaced by the project head bar, see 20.)*
+
+### 18. Changelog created
+
+- Added this `CHANGELOG.md`, covering the work up to the persistent top nav.
+
+### 19. Work page pilot
+
+- Built a standalone pilot of a new Work page from Kalyani's sketch, without changing the main site.
+- Put the four project heads in one persistent bar, showing only the selected head's projects as full-width cards.
+- Tried a small list of project names under the bar, then removed it so the cards sit directly below the bar.
+- Changed the Textile heads to **Print Design, Surface Design, Weave Design, Craft and Research**.
+- Moved Vasundhara to Weave Design and Saisei to Surface Design. Ankur and Ganga stay in Craft and Research, and Journey to the Moon Within stays in Print Design.
+
+### 20. New Work page on the main site
+
+- Rebuilt the Textile Design and Fashion Communication pages to match the approved pilot.
+- The Textile / Fashion switch sits at the top, with the project head bar pinned under the main nav.
+- Only the selected head's projects show, as full-width cards that open their project pages.
+- Each head has its own link, for example `/work/textile?head=weave-design`.
+- The site remembers the last head chosen in each segment during a visit.
+- Project back links now return to the right head, for example "Back to Surface Design".
+- On phones, the head bar scrolls sideways and keeps the selected head in view.
+
+### 21. Project head bar on project pages
+
+- Added the project head bar to all project pages, showing the heads of that project's own segment.
+- The project's head is underlined in terracotta, and each head links to its projects on the Work page.
+- The bar is semi-persistent: it slides away on scroll down and returns on any scroll up.
+- It also returns when reached by keyboard and stays visible while focused.
+
+### 22. Working folder cleanup
+
+- Moved to the Trash: the Work page pilot, the old `dist/` build, `.DS_Store`, and the unused `tokens.json` and `index.d.ts` copies.
+- Removed unused styles (`.muted`, `.split-head`, `.t-h3`) and unused content fields (`featured`, `school`, `number`, `word` and the mode intros).
+- Kept the share file, the `reference/` images and the three unused font files.
+
+### 23. Karwaan logo
+
+- Added the Karwaan logo to the header, centred between the name and the nav links on desktop.
+- Cropped the logo and made its background transparent so it works on both the main and mint backgrounds.
+- The logo links to the home page. It is 56px tall on desktop and 40px on phones, and the header height is unchanged.
+- On phones, the logo sits at the right of the top row, as Kalyani confirmed.
+
+## Still to do
+
+**Content from Kalyani**
+- [ ] Add the CV (PDF, PNG or JPG).
+- [ ] Add the LinkedIn profile once it's created.
+- [ ] Replace the placeholder philosophy quote and text on About Me.
+- [ ] Add real Fashion Communication projects (all four are placeholders).
+- [ ] Fill in the project stories for Ankur, Vasundhara, Journey to the Moon Within and Ganga.
+- [ ] Replace or confirm the placeholder quote on Ankur.
+- [ ] Confirm the project years, including Saisei.
+- [ ] Confirm that +91 is the right country code for the phone number.
+
+**Design**
+- [ ] Add project images to the cards (Phase 2).
+- [ ] Consider a header version of the logo, since its thin "Karwaan...." script is faint at small sizes.
+- [ ] Decide whether the footsteps should return somewhere on the site.
+
+**Before publishing**
+- [ ] Replace the Futura font files with a licensed web version, or remove them so Jost takes over.
+- [ ] Set up the host to send every page address to `index.html`.
+- [ ] Review the security warnings reported by `npm install`.
+- [ ] Update the design system if #FFFDFA should become its official background. It still lists #FDF3E6.
+- [ ] Add the logo to the design system, which still has no logo file.
+- [ ] Decide whether to remove the unused font files (Playfair Display 500 and 600, Glacial Indifference Italic).
+
+## Useful commands
+
+```bash
+npm run dev
+```
+
+Runs the site locally at http://localhost:5173.
+
+```bash
+npm run build
+```
+
+Builds the site for publishing into `dist/`.
+
+```bash
+npm run build:share
+```
+
+Creates the single-file copy at `share/Karwaan-preview.html`.
+
+```bash
+npm run pages -- ~/Downloads/file.pdf project-name
+```
+
+Converts a PDF or image into web pages for a project. Use `cv` as the name for the CV.

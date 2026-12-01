@@ -1,0 +1,133 @@
+import { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
+import { TextLink } from "../design-system/index.js";
+import { modes, person } from "../content.js";
+import logo from "../assets/brand/karwaan-logo.webp";
+
+// The site header. It uses the design system's NavBar markup and classes (kw-nav…), and adds
+// menus, which NavBar doesn't support. "Work" and "About" aren't pages of their own: each opens
+// a menu of its sub-pages, on hover (mouse) or on click/tap/Enter (any device).
+
+const LINKS = [
+  { label: "Home", href: "/" },
+  {
+    label: "Work",
+    section: "/work",
+    menu: Object.values(modes).map((m) => ({ label: m.label, href: `/work/${m.id}` })),
+  },
+  {
+    label: "About",
+    section: "/about",
+    menu: [
+      { label: "About Me", href: "/about/me" },
+      { label: "CV", href: "/about/cv" },
+    ],
+  },
+  { label: "Contact", href: "/contact" },
+];
+
+function NavMenu({ label, items, active, pathname }) {
+  const [open, setOpen] = useState(false);
+  const wrap = useRef(null);
+  const toggle = useRef(null);
+  const hovering = useRef(false);
+  const menuId = `${label.toLowerCase()}-menu`;
+
+  // Close on page change, and on a click anywhere outside the menu.
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e) => {
+      if (!wrap.current.contains(e.target)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, [open]);
+
+  return (
+    <div
+      ref={wrap}
+      className={`nav-item nav-item--menu${open ? " is-open" : ""}`}
+      onPointerEnter={(e) => {
+        if (e.pointerType !== "mouse") return;
+        hovering.current = true;
+        setOpen(true);
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType !== "mouse") return;
+        hovering.current = false;
+        setOpen(false);
+      }}
+      onBlur={(e) => {
+        if (!wrap.current.contains(e.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && open) {
+          setOpen(false);
+          toggle.current.focus();
+        }
+      }}
+    >
+      <button
+        ref={toggle}
+        type="button"
+        className={`kw-link kw-nav__link nav-toggle${active ? " is-active" : ""}`}
+        aria-expanded={open}
+        aria-controls={menuId}
+        // With a mouse the menu is already open from hovering, so a click keeps it open;
+        // on touch and keyboard a click/tap/Enter toggles it.
+        onClick={() => (hovering.current ? setOpen(true) : setOpen((o) => !o))}
+      >
+        {label}
+      </button>
+      <ul className="nav-menu" id={menuId}>
+        {items.map((item) => (
+          <li key={item.href}>
+            <TextLink
+              href={item.href}
+              active={pathname === item.href || pathname.startsWith(item.href + "/")}
+              className="nav-menu__link"
+            >
+              {item.label}
+            </TextLink>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default function SiteNav() {
+  const { pathname } = useLocation();
+  const section = "/" + (pathname.split("/")[1] || "");
+
+  // On Work pages the project head bar sits right below and draws its own rule.
+  const onWorkHeads = /^\/work\/(textile|fashion)\/?$/.test(pathname);
+
+  // The header stays on screen; once the page has scrolled, a thin rule separates it from the content.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 0);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <header className={`kw-nav site-nav${scrolled && !onWorkHeads ? " is-scrolled" : ""}`}>
+      <span className="kw-nav__brand">{person.name}</span>
+      <div className="nav-logo">
+        <img src={logo} width="530" height="293" alt="Karwaan" />
+      </div>
+      <nav className="kw-nav__links" aria-label="Primary">
+        {LINKS.map((l) =>
+          l.menu ? (
+            <NavMenu key={l.label} label={l.label} items={l.menu} active={l.section === section} pathname={pathname} />
+          ) : (
+            <TextLink key={l.label} href={l.href} active={l.href === section} className="kw-nav__link">{l.label}</TextLink>
+          )
+        )}
+      </nav>
+    </header>
+  );
+}

@@ -1,0 +1,68 @@
+/* Karwaan — CSS variables from the design system (v1) */
+
+@font-face { font-family: "Futura"; src: url("./fonts/Futura-Book.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Futura"; src: url("./fonts/Futura-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Futura"; src: url("./fonts/Futura-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Glacial Indifference"; src: url("./fonts/GlacialIndifference-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Glacial Indifference"; src: url("./fonts/GlacialIndifference-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Glacial Indifference"; src: url("./fonts/GlacialIndifference-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url("./fonts/PlayfairDisplay-Italic-400.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url("./fonts/PlayfairDisplay-Italic-500.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url("./fonts/PlayfairDisplay-Italic-600.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: "Jost"; src: url("./fonts/Jost-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Jost"; src: url("./fonts/Jost-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+
+/* Main background: every page, including the Textile Design work pages. */
+:root,
+[data-theme="textile"] {
+  --background: #fffdfa;
+}
+/* Fashion Communication work pages (/work/fashion…) switch to mint. */
+[data-theme="fashion"] {
+  --background: #ecf6ed;
+}
+
+:root {
+  /* Palette */
+  --soft-pink: #d98d87;
+  --terracotta: #b85c4b;
+  --sage-green: #8d9783;
+  --charcoal: #292925;
+
+  /* Roles */
+  --text: var(--charcoal);
+  --highlight: var(--terracotta);
+  --link: var(--terracotta);
+  --button-primary: var(--sage-green);
+  --button-secondary: var(--soft-pink);
+  --button-cta: var(--terracotta);
+  --on-button: var(--charcoal);
+  --on-cta: var(--background);
+  --focus-ring: var(--terracotta);
+
+  /* Type */
+  --font-display: Futura, "Futura PT", Jost, "Century Gothic", sans-serif;
+  --font-body: "Glacial Indifference", "Century Gothic", system-ui, sans-serif;
+  --font-accent: "Playfair Display", Georgia, serif;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+  --space-6: 64px;
+  --space-7: 104px;
+  --space-8: 160px;
+
+  /* Radius */
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-md: 12px; /* small boxes: header menus, skip link (site addition) */
+  --radius-lg: 24px; /* cards (site addition) */
+  --radius-pill: 999px;
+
+  /* Size */
+  --container-max: 1200px;
+  --text-measure: 640px;
+}
