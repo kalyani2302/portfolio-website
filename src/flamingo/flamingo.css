@@ -6,10 +6,10 @@
    stays in the same place beside the lotuses on every screen. */
 .flamingo {
   --u: calc(var(--water-h) / 204);
-  --bird-h: calc(var(--u) * 370);
+  --bird-h: calc(var(--u) * 444);
   position: absolute; z-index: 1;
-  right: var(--u); /* close to the edge, so its toes clear the lily pad */
-  top: calc(var(--u) * 100 - var(--bird-h)); /* the foot stands in the water */
+  right: var(--u);
+  top: calc(var(--u) * 112 - var(--bird-h)); /* the foot stands in the water, just below the lily pad's tip */
   width: calc(var(--bird-h) * 404 / 900); height: var(--bird-h);
 }
 .flamingo__bird { position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: pointer; border-radius: var(--radius-md); -webkit-tap-highlight-color: transparent; }
@@ -18,11 +18,12 @@
 .flamingo__img--awake, .flamingo.is-awake .flamingo__img--asleep { visibility: hidden; }
 .flamingo.is-awake .flamingo__img--awake { visibility: visible; }
 
-/* Both bubbles sit to the left of the flamingo's head */
+/* Both bubbles sit to the left of the flamingo's head. Their text is split over two lines to keep
+   them narrow, and the radius is half their height, so their ends are fully round. */
 .flamingo__bubble {
-  position: absolute; top: 0;
-  background: var(--background); border: 1px solid var(--soft-pink);
-  font-family: var(--font-body); font-size: 14px; line-height: 22px; white-space: nowrap;
+  position: absolute; top: calc(var(--bird-h) * .16 - 27px); /* centred on the awake flamingo's beak */
+  background: var(--background); border: 1px solid var(--soft-pink); border-radius: 27px;
+  font-family: var(--font-body); font-size: 14px; line-height: 18px; text-align: center; white-space: nowrap;
   transition: opacity 150ms ease, border-color 200ms ease;
 }
 .flamingo__bubble::before, .flamingo__bubble::after {
@@ -31,35 +32,40 @@
 }
 
 /* Asleep: a thought bubble, with two small circles leading down to the head */
-.flamingo__thought { right: calc(100% + 18px); padding: 9px 18px; border-radius: 22px; color: var(--text); }
+.flamingo__thought { right: calc(100% + 18px); padding: 8px 16px; color: var(--soft-pink); }
 .flamingo__thought::before, .flamingo__thought::after { border-radius: 50%; }
-.flamingo__thought::before { width: 11px; height: 11px; right: -8px; top: 68%; }
-.flamingo__thought::after { width: 7px; height: 7px; right: -18px; top: 92%; }
+.flamingo__thought::before { width: 11px; height: 11px; right: -8px; top: 56%; }
+.flamingo__thought::after { width: 7px; height: 7px; right: -18px; top: 74%; }
 /* Awake: it fades out but still counts as part of the flamingo. Otherwise, pointing at it would
    wake the flamingo, remove the bubble from under the pointer, and flicker between the two. */
 .flamingo.is-awake .flamingo__thought { opacity: 0; cursor: default; }
 
 /* Awake: a speech bubble with a tail pointing to the beak. The link fills it. */
 .flamingo__speech {
-  right: calc(100% + 10px); z-index: 1; border-radius: 16px;
+  right: calc(100% + 10px); z-index: 1;
   opacity: 0; visibility: hidden;
 }
 .flamingo.is-awake .flamingo__speech { opacity: 1; visibility: visible; }
 .flamingo__speech::before { display: none; }
 .flamingo__speech::after {
-  width: 11px; height: 11px; right: -6.5px; top: calc(50% - 5.5px);
+  width: 11px; height: 11px; right: -5px; top: calc(50% - 5.5px); /* set in to meet the bubble's curved end */
   border-left: 0; border-bottom: 0; transform: rotate(45deg);
   transition: border-color 200ms ease;
 }
 .flamingo__speech:hover, .flamingo__speech:hover::after { border-color: var(--terracotta); }
-.flamingo__link { display: block; padding: 9px 18px; border-radius: inherit; color: var(--terracotta); text-decoration: none; }
+.flamingo__link { display: block; padding: 8px 16px; border-radius: inherit; color: var(--terracotta); text-decoration: none; }
 .flamingo__link:hover { color: var(--charcoal); }
 .flamingo__link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 
+/* Too narrow for the flamingo and its bubbles to fit beside the introduction, so extra space
+   keeps them below it */
+@media (max-width: 1160px) {
+  .water-footer { margin-top: var(--space-5); }
+}
 @media (max-width: 640px) {
-  /* A smaller bird and some extra space keep it and its bubbles clear of the text above */
-  .flamingo { --bird-h: calc(var(--u) * 314); }
-  .water-footer { margin-top: var(--space-4); }
+  /* Phones have less space under the introduction: a smaller bird, and a little more room */
+  .flamingo { --bird-h: calc(var(--u) * 377); }
+  .water-footer { margin-top: 60px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .flamingo__bubble, .flamingo__speech::after { transition: none; }

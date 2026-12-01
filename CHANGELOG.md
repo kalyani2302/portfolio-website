@@ -287,6 +287,21 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - Made both flamingos about 12% bigger. Their feet still line up when they swap.
 - On phones, added 24px above the water, so the flamingo and its bubbles stay clear of the last paragraph.
 
+### 41. Flamingo bubble styling
+
+- Made the speech bubble as rounded as the thought bubble, and moved its tail in slightly to meet the curved end.
+- Changed the thought bubble's text, "Curious why I'm here?", from charcoal to soft pink, matching the bubble's outline.
+
+### 42. Narrower flamingo bubbles
+
+- Split the text in both bubbles over two lines, so they're narrower and stay in the corner beside the flamingo. The text size is unchanged, and the ends are still fully round.
+
+### 43. Smaller phone introduction, bigger flamingos
+
+- On phones only, made the home page introduction smaller: 15px (was 17px), with balanced line lengths. It's still 19px on computers and tablets.
+- Made both flamingos 20% bigger on every screen size, and moved their feet slightly lower in the water to clear the lily pad. The bubbles are the same size and stay level with the awake flamingo's beak.
+- Added space above the water so the flamingo and its bubbles stay clear of the introduction: 60px on phones (was 24px), and 40px on tablets and small windows (was none).
+
 ## Still to do
 
 **Content from Kalyani**

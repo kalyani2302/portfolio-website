@@ -198,6 +198,7 @@ a.work-head { display: flex; align-items: center; text-decoration: none; }
   .t-display { font-size: 44px; line-height: 52px; }
   .t-h2, .kw-sh__title { font-size: 28px; line-height: 36px; }
   .t-body-lg, .kw-sh__intro { font-size: 17px; line-height: 28px; }
+  .hero__intro { font-size: 15px; line-height: 24px; text-wrap: balance; } /* no single words on the last line */
   .stage { grid-template-columns: 1fr; gap: var(--space-2); }
   .stage__text { grid-column: auto; }
   .contact-list > div { grid-template-columns: 1fr; gap: 0; }

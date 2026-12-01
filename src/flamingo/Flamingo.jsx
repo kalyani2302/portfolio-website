@@ -65,10 +65,10 @@ export default function Flamingo() {
       >
         <img className="flamingo__img flamingo__img--asleep" src={sleeping} width="404" height="900" alt="" />
         <img className="flamingo__img flamingo__img--awake" src={awake} width="404" height="900" alt="" />
-        <span className="flamingo__bubble flamingo__thought">Curious why I'm here?</span>
+        <span className="flamingo__bubble flamingo__thought">Curious why <br />I'm here?</span>
       </button>
       <div className="flamingo__bubble flamingo__speech" id="flamingo-speech">
-        <a className="flamingo__link" href={STORY_PATH}>I've got a story to tell!</a>
+        <a className="flamingo__link" href={STORY_PATH}>I've got a <br />story to tell!</a>
       </div>
     </div>
   );
