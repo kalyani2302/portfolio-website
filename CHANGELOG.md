@@ -3,7 +3,7 @@
 The portfolio website of Kalyani Jakhete, from the first build to now.
 
 - **Work started:** 19 November 2026
-- **Last updated:** 21 November 2026
+- **Last updated:** 1 December 2026
 - **Current version:** 0.1.0 (not yet published online)
 
 Changes are listed in the order they were made, oldest first. Some early decisions were later replaced, and those entries say so.
@@ -187,6 +187,13 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - The logo links to the home page. It is 56px tall on desktop and 40px on phones, and the header height is unchanged.
 - On phones, the logo sits at the right of the top row, as Kalyani confirmed.
 
+### 24. Gulmohar project added from PDF
+
+- Added the project **Gulmohar**, with the subheading **Print Design**, under Print Design.
+- Its 14 PDF pages appear as a scrolling sequence at `/work/textile/gulmohar`, in the same format as Saisei.
+- Added page descriptions and the PDF's text for screen readers.
+- The year (2026) is a placeholder until confirmed.
+
 ## Still to do
 
 **Content from Kalyani**
@@ -196,7 +203,7 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - [ ] Add real Fashion Communication projects (all four are placeholders).
 - [ ] Fill in the project stories for Ankur, Vasundhara, Journey to the Moon Within and Ganga.
 - [ ] Replace or confirm the placeholder quote on Ankur.
-- [ ] Confirm the project years, including Saisei.
+- [ ] Confirm the project years, including Saisei and Gulmohar.
 - [ ] Confirm that +91 is the right country code for the phone number.
 
 **Design**

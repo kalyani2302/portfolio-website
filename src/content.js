@@ -99,6 +99,41 @@ export const projects = [
     stages: Object.fromEntries(STAGES.map((s) => [s, todo(s)])),
   },
   {
+    slug: "gulmohar",
+    mode: "textile",
+    category: "print-design",
+    title: "Gulmohar",
+    subtitle: "Print Design",
+    year: "2026", // PLACEHOLDER — confirm year
+    summary: "A hand-drawn print collection in memory of a childhood corner beneath two Gulmohar trees.",
+    intro:
+      "Inspired by a peaceful corner of a childhood farmhouse, where a small Ganesh temple stood between two big Gulmohar trees and a swing hung nearby. The place was lost to road widening, but it lives on in these prints.",
+    facts: [
+      ["Domain", "Print Design"],
+      ["Collection", "2 feature prints, 4 coordinates"],
+      ["Motifs", "Gulmohar flowers and leaves, Asian Paradise Flycatcher, temple doorway"],
+      ["Year", "2026"], // PLACEHOLDER — confirm year
+    ],
+    // Scrolling pages made from the project PDF (npm run pages -- <pdf> gulmohar), one description per page.
+    pages: "gulmohar",
+    pageAlts: [
+      "Title page: the Gulmohar logo in Hindi lettering topped with leaves, above a short text about the childhood place that inspired the print.",
+      "Mood board titled Gulmohar, The Lost Heaven: Gulmohar flowers, trees and leaves, two white long-tailed birds in flight, a carved wooden door in a stone doorway, a cloudy sky, and ten colour swatches in oranges, reds, greens, blues and black.",
+      "Motifs page: hand-drawn Gulmohar flowers and petals in red, orange, yellow and speckled pink, with notes on the dark orange and yellow-orange varieties.",
+      "Motifs page: hand-drawn star-shaped, bud and stamen motifs, a blue contour-line texture, a green doorway texture, a leaf sprig and flowering Gulmohar branches.",
+      "Motifs page: two hand-drawn Asian Paradise Flycatchers with spread wings, long tail feathers and blue-black heads, one from the side and one with both wings open.",
+      "Feature Print 1, Bachpan: red, orange, yellow and speckled pink Gulmohar flowers over swirling contour lines on pale blue, with seven Pantone swatches.",
+      "Feature Print 2, Khwabgah: white flycatchers and pale doorway shapes among orange Gulmohar branches on soft blue-green, with seven Pantone swatches.",
+      "Coordinates 1 and 2. Vilay: flycatchers over ochre and blue contour-line shapes on white. Indrataar: speckled pink petals and orange stamens floating over pale blue contour lines. Each has five Pantone swatches.",
+      "Coordinates 3 and 4. Hariyali: green leaf sprigs scattered on pale grey-green. Vismriti: flycatchers, green doorway shapes and orange Gulmohar branches on light blue. Each has five Pantone swatches.",
+      "Collection at a glance: all six Gulmohar prints shown together.",
+      "Colour variations: panels of the prints recoloured in purple, green and yellow, lilac and blue, and magenta and mint.",
+      "Photos of book sleeves, bookmarks and fabric accessories made with the Gulmohar prints, styled with a woven basket, a mug and a potted plant, and held by a model in a cream knit sweater.",
+      "Mock-ups of the prints on bed linen, a handbag and lifestyle accessories, a second handbag with flycatchers, headphones and a cylindrical speaker.",
+      "Mock-ups of the prints on a purple clutch, a suitcase, a swimsuit, a long dress and a neck scarf.",
+    ],
+  },
+  {
     slug: "ganga",
     mode: "textile",
     category: "craft-and-research",
