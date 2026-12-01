@@ -201,6 +201,12 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - Added page descriptions and the PDF's text for screen readers.
 - The year (2026) is a placeholder until confirmed.
 
+### 26. Watercolour on the home page
+
+- Added Kalyani's pink and peach watercolour across the top quarter of the screen, on the home page only.
+- It fades smoothly into the background colour and scrolls away with the page.
+- The header shows a matching piece that moves with the page, so there's no visible edge between them.
+
 ## Still to do
 
 **Content from Kalyani**

@@ -7,6 +7,9 @@ import { emailLink } from "../email.js";
 export default function Home() {
   return (
     <>
+      {/* Watercolour at the top of the page. SiteNav draws the matching piece inside the header. */}
+      <div className="home-wash" aria-hidden="true" />
+
       {/* Introduction */}
       <Section className="hero">
         <p className="kw-eyebrow">Welcome to Karwaan</p>

@@ -315,3 +315,19 @@ html { scroll-padding-top: 73px; } /* in-page jumps land below the header */
   .nav-logo { margin: -8px 0; }
   .nav-logo img { height: 40px; }
 }
+
+/* ---- Home: watercolour across the top quarter of the screen ---- */
+/* It scrolls away with the page and fades out, so it melts into whatever the background colour is. */
+.home-wash {
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 25vh; height: 25svh;
+  background: url("./assets/home/watercolour.webp") center top / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, .86) 25%, rgba(0, 0, 0, .5) 55%, rgba(0, 0, 0, .16) 80%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, .86) 25%, rgba(0, 0, 0, .5) 55%, rgba(0, 0, 0, .16) 80%, transparent 100%);
+  pointer-events: none;
+}
+/* The introduction sits on top of the watercolour */
+.hero { position: relative; background: transparent; }
+/* The header's matching piece: above its solid ground, below its name, logo and links */
+.nav-wash { position: absolute; inset: 0 0 -1px; z-index: -1; overflow: hidden; pointer-events: none; }
+.is-scrolled .nav-wash { bottom: 0; } /* leave room for the header's rule */

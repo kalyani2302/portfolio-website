@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { TextLink } from "../design-system/index.js";
 import { modes, person } from "../content.js";
@@ -113,8 +113,27 @@ export default function SiteNav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // On Home, the header carries its own piece of the page's watercolour. Moving it with the
+  // scroll keeps the two lined up, while the header still hides the text passing beneath it.
+  const isHome = pathname === "/";
+  const wash = useRef(null);
+  useLayoutEffect(() => {
+    if (!isHome) return;
+    const onScroll = () => {
+      wash.current.style.transform = `translateY(${-Math.max(window.scrollY, 0)}px)`;
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [isHome]);
+
   return (
     <header className={`kw-nav site-nav${scrolled && !onWorkHeads ? " is-scrolled" : ""}`}>
+      {isHome && (
+        <div className="nav-wash" aria-hidden="true">
+          <div ref={wash} className="home-wash" />
+        </div>
+      )}
       <span className="kw-nav__brand">{person.name}</span>
       <div className="nav-logo">
         <img src={logo} width="530" height="293" alt="Karwaan" />
