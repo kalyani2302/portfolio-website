@@ -282,6 +282,11 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - On the home page only, removed the line that appeared under the header when scrolling, as it cut through the watercolour. Content now fades out softly as it passes under the header.
 - On the home page only, made the Work and About dropdowns see-through, so the watercolour shows behind them. A slight blur keeps them easy to read.
 
+### 40. Bigger flamingos
+
+- Made both flamingos about 12% bigger. Their feet still line up when they swap.
+- On phones, added 24px above the water, so the flamingo and its bubbles stay clear of the last paragraph.
+
 ## Still to do
 
 **Content from Kalyani**

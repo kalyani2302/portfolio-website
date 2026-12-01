@@ -6,9 +6,9 @@
    stays in the same place beside the lotuses on every screen. */
 .flamingo {
   --u: calc(var(--water-h) / 204);
-  --bird-h: calc(var(--u) * 330);
+  --bird-h: calc(var(--u) * 370);
   position: absolute; z-index: 1;
-  right: calc(var(--u) * 3);
+  right: var(--u); /* close to the edge, so its toes clear the lily pad */
   top: calc(var(--u) * 100 - var(--bird-h)); /* the foot stands in the water */
   width: calc(var(--bird-h) * 404 / 900); height: var(--bird-h);
 }
@@ -57,7 +57,9 @@
 .flamingo__link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 
 @media (max-width: 640px) {
-  .flamingo { --bird-h: calc(var(--u) * 280); } /* stays clear of the text above on phones */
+  /* A smaller bird and some extra space keep it and its bubbles clear of the text above */
+  .flamingo { --bird-h: calc(var(--u) * 314); }
+  .water-footer { margin-top: var(--space-4); }
 }
 @media (prefers-reduced-motion: reduce) {
   .flamingo__bubble, .flamingo__speech::after { transition: none; }
