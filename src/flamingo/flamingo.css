@@ -18,36 +18,47 @@
 .flamingo__img--awake, .flamingo.is-awake .flamingo__img--asleep { visibility: hidden; }
 .flamingo.is-awake .flamingo__img--awake { visibility: visible; }
 
-/* Thought bubble, to the left of the awake flamingo's head, with two small circles leading to it */
-.flamingo__thought {
-  --link: var(--terracotta);
-  position: absolute; top: 0; right: calc(100% + 18px);
-  width: 236px;
-  background: var(--background); border: 1px solid var(--soft-pink); border-radius: 28px;
-  text-align: center;
-  opacity: 0; visibility: hidden; transform: translateY(4px);
-  transition: opacity 150ms ease, transform 150ms ease, visibility 0s linear 150ms;
+/* Both bubbles sit to the left of the flamingo's head */
+.flamingo__bubble {
+  position: absolute; top: 0;
+  background: var(--background); border: 1px solid var(--soft-pink);
+  font-family: var(--font-body); font-size: 14px; line-height: 22px; white-space: nowrap;
+  transition: opacity 150ms ease, border-color 200ms ease;
 }
-.flamingo.is-awake .flamingo__thought {
-  opacity: 1; visibility: visible; transform: none;
-  transition: opacity 150ms ease, transform 150ms ease, visibility 0s;
-}
-.flamingo__thought::before, .flamingo__thought::after {
+.flamingo__bubble::before, .flamingo__bubble::after {
   content: ""; position: absolute;
-  background: var(--background); border: 1px solid var(--soft-pink); border-radius: 50%;
+  background: var(--background); border: 1px solid var(--soft-pink);
 }
-.flamingo__thought::before { width: 12px; height: 12px; right: -11px; top: 60%; }
-.flamingo__thought::after { width: 7px; height: 7px; right: -21px; top: 48%; }
-/* The link fills the bubble, so a click between its two lines of text still counts */
-.flamingo__link { display: block; padding: 12px 18px; border-radius: inherit; color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+/* Asleep: a thought bubble, with two small circles leading down to the head */
+.flamingo__thought { right: calc(100% + 18px); padding: 9px 18px; border-radius: 22px; color: var(--text); }
+.flamingo__thought::before, .flamingo__thought::after { border-radius: 50%; }
+.flamingo__thought::before { width: 11px; height: 11px; right: -8px; top: 68%; }
+.flamingo__thought::after { width: 7px; height: 7px; right: -18px; top: 92%; }
+/* Awake: it fades out but still counts as part of the flamingo. Otherwise, pointing at it would
+   wake the flamingo, remove the bubble from under the pointer, and flicker between the two. */
+.flamingo.is-awake .flamingo__thought { opacity: 0; cursor: default; }
+
+/* Awake: a speech bubble with a tail pointing to the beak. The link fills it. */
+.flamingo__speech {
+  right: calc(100% + 10px); z-index: 1; border-radius: 16px;
+  opacity: 0; visibility: hidden;
+}
+.flamingo.is-awake .flamingo__speech { opacity: 1; visibility: visible; }
+.flamingo__speech::before { display: none; }
+.flamingo__speech::after {
+  width: 11px; height: 11px; right: -6.5px; top: calc(50% - 5.5px);
+  border-left: 0; border-bottom: 0; transform: rotate(45deg);
+  transition: border-color 200ms ease;
+}
+.flamingo__speech:hover, .flamingo__speech:hover::after { border-color: var(--terracotta); }
+.flamingo__link { display: block; padding: 9px 18px; border-radius: inherit; color: var(--terracotta); text-decoration: none; }
 .flamingo__link:hover { color: var(--charcoal); }
 .flamingo__link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 
 @media (max-width: 640px) {
   .flamingo { --bird-h: calc(var(--u) * 280); } /* stays clear of the text above on phones */
-  .flamingo__thought { width: 216px; right: calc(100% + 14px); }
-  .flamingo__link { padding: 10px 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .flamingo__thought, .flamingo.is-awake .flamingo__thought { transition: none; transform: none; }
+  .flamingo__bubble, .flamingo__speech::after { transition: none; }
 }

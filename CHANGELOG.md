@@ -268,8 +268,14 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 
 - Added a sleeping flamingo to the home page footer, standing in the water to the right of the lotuses.
 - It wakes up when hovered over, tapped, or selected with the keyboard. Its feet stay in the same spot when the picture changes.
-- When awake, it shows a thought bubble: "Curious why I'm here? I've got a story to tell!" The whole bubble links to a new page, `/flamingo-story`.
+- When awake, it shows a thought bubble: "Curious why I'm here? I've got a story to tell!" The whole bubble links to a new page, `/flamingo-story`. *(Split into two bubbles, see 38.)*
 - That page is a placeholder until the story is written.
+
+### 38. Two flamingo bubbles
+
+- The sleeping flamingo now always shows a thought bubble, "Curious why I'm here?", so people know to hover over it or tap it. Hovering over or tapping the bubble also wakes the flamingo.
+- The awake flamingo has a speech bubble instead, "I've got a story to tell!", with a tail pointing to its beak. It links to `/flamingo-story`.
+- The text in the bubbles isn't underlined. The speech bubble's text is terracotta to show that it's a link.
 
 ## Still to do
 

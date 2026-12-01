@@ -4,9 +4,10 @@ import sleeping from "./sleeping.webp";
 import awake from "./awake.webp";
 import "./flamingo.css";
 
-// Asleep until it's hovered (mouse), tapped (touch) or pressed with Enter or Space (keyboard).
-// Awake, it shows a thought bubble that links to its story. Both pictures share one frame with
-// the standing foot in the same spot, so the bird doesn't jump when it wakes.
+// Asleep, it has a thought bubble, so people know to try it. It wakes when the bird or that bubble
+// is hovered (mouse) or tapped (touch), or with Enter or Space (keyboard). Awake, it has a speech
+// bubble that links to its story. Both pictures share one frame with the standing foot in the same
+// spot, so the bird doesn't jump when it wakes.
 export default function Flamingo() {
   const [isAwake, setAwake] = useState(false);
   const wrap = useRef(null);
@@ -56,17 +57,18 @@ export default function Flamingo() {
         ref={bird}
         type="button"
         className="flamingo__bird"
-        aria-label="Flamingo"
+        aria-label="Flamingo: Curious why I'm here?"
         aria-expanded={isAwake}
-        aria-controls="flamingo-thought"
+        aria-controls="flamingo-speech"
         // With a mouse it's already awake from hovering, so a click keeps it awake.
         onClick={() => (hovering.current ? setAwake(true) : setAwake((a) => !a))}
       >
         <img className="flamingo__img flamingo__img--asleep" src={sleeping} width="404" height="900" alt="" />
         <img className="flamingo__img flamingo__img--awake" src={awake} width="404" height="900" alt="" />
+        <span className="flamingo__bubble flamingo__thought">Curious why I'm here?</span>
       </button>
-      <div className="flamingo__thought" id="flamingo-thought">
-        <a className="flamingo__link" href={STORY_PATH}>Curious why I'm here? I've got a story to tell!</a>
+      <div className="flamingo__bubble flamingo__speech" id="flamingo-speech">
+        <a className="flamingo__link" href={STORY_PATH}>I've got a story to tell!</a>
       </div>
     </div>
   );
