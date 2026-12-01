@@ -113,12 +113,13 @@ export default function SiteNav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // On Home and the flamingo's story page, once scrolled, the header shows its own piece of the
-  // page's painting. Moving it with the scroll keeps the two lined up, while the header still
-  // hides the text beneath it.
-  const isHome = pathname === "/";
-  const isStory = pathname.replace(/\/$/, "") === STORY_PATH;
-  const hasWash = isHome || isStory;
+  // On Home, About Me and the flamingo's story page, once scrolled, the header shows its own piece
+  // of the page's painting. Moving it with the scroll keeps the two lined up, while the header
+  // still hides the text beneath it.
+  const path = pathname.replace(/(.)\/$/, "$1"); // ignores a "/" at the end
+  const isStory = path === STORY_PATH;
+  const washClass = { "/": "page-wash", "/about/me": "page-wash page-wash--about", [STORY_PATH]: "story-wash" }[path];
+  const hasWash = Boolean(washClass);
   const wash = useRef(null);
   useLayoutEffect(() => {
     if (!hasWash) return;
@@ -134,7 +135,7 @@ export default function SiteNav() {
     <header className={`kw-nav site-nav${hasWash ? " site-nav--wash" : ""}${scrolled && !onWorkHeads ? " is-scrolled" : ""}`}>
       {hasWash && (
         <div className="nav-wash" aria-hidden="true">
-          <div ref={wash} className={isHome ? "home-wash" : "story-wash"}>
+          <div ref={wash} className={washClass}>
             {isStory && <StoryArt alt="" />}
           </div>
         </div>

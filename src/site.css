@@ -53,9 +53,12 @@ ul { padding: 0; list-style: none; }
 .page-head__intro { max-width: var(--text-measure); margin-top: var(--space-4); }
 
 /* ---- About Me ---- */
-/* Everything is centred, with the flying flamingo above the label, like the logo on Home */
-.page-head.about-me { padding-top: var(--space-4); padding-bottom: var(--space-6); text-align: center; }
-.about-me__flamingo { display: block; width: min(380px, 74%); height: auto; margin: 0 auto var(--space-4); }
+/* Everything is centred. The bottom of the label is level with the bottom of "Welcome to Karwaan" on
+   Home (see .hero), so the sky (.page-wash) ends at the label in the same way. The label's line is
+   28px tall and Home's is 16px, so the space above is 12px less. */
+.page-head.about-me { padding-top: calc(var(--space-8) - 12px); padding-bottom: var(--space-6); text-align: center; }
+.about-me .kw-eyebrow { font-size: 22px; line-height: 28px; font-weight: 700; }
+@media (max-width: 640px) { .page-head.about-me { padding-top: calc(var(--space-7) - 12px); } }
 .about-me__text {
   max-width: var(--text-measure); margin: 0 auto;
   display: grid; gap: var(--space-3);
@@ -325,11 +328,12 @@ html { scroll-padding-top: 73px; } /* in-page jumps land below the header */
 }
 @media (prefers-reduced-motion: reduce) { .kw-nav.site-nav { transition: none; } }
 
-/* ---- Home: watercolour behind the header, down to the "Welcome to Karwaan" line ---- */
-/* Full strength behind the header, then it fades out, ending at the bottom of that line. It melts
-   into whatever the background colour is, and scrolls away with the page. */
-.home-wash {
-  --wash-end: calc(var(--nav-h) + var(--space-8) + 16px); /* header + the space above the line (see .hero) + the line itself */
+/* ---- Home and About Me: watercolour sky behind the header, down to the first line ---- */
+/* That line is "Welcome to Karwaan" on Home and the label on About Me. The sky is at full strength behind
+   the header, then it fades out, ending at the bottom of that line. It melts into whatever the
+   background colour is, and scrolls away with the page. */
+.page-wash {
+  --wash-end: calc(var(--nav-h) + var(--space-8) + 16px); /* header + the space above the line (see .hero and .about-me) + the line itself */
   --wash-fade: 112px; /* how far above the end the fade starts; keep it below the header */
   --wash-mask: linear-gradient(to top,
     transparent,
@@ -344,13 +348,14 @@ html { scroll-padding-top: 73px; } /* in-page jumps land below the header */
   mask-image: var(--wash-mask);
   pointer-events: none;
 }
+.page-wash--about { background-image: url("./assets/about/sky.webp"); }
 @media (max-width: 640px) {
-  .home-wash { --wash-end: calc(var(--nav-h) + var(--space-7) + 16px); }
+  .page-wash { --wash-end: calc(var(--nav-h) + var(--space-7) + 16px); }
 }
-/* The introduction sits on top of the watercolour */
-.hero { position: relative; background: transparent; }
-/* On Home and the flamingo's story page, the header has no ground or rule of its own, so nothing
-   cuts through the painting. Once scrolled, .nav-wash hides the content passing beneath it: a solid
+/* The text sits on top of the watercolour */
+.hero, .about-me { position: relative; background: transparent; }
+/* On Home, About Me and the flamingo's story page, the header has no ground or rule of its own, so
+   nothing cuts through the painting. Once scrolled, .nav-wash hides the content passing beneath it: a solid
    ground with its own matching piece of the painting. Its bottom edge fades out, so content softly
    disappears under the header. That, and starting 2px above the screen, leaves no edge to show up
    as a hairline at some zoom levels. */

@@ -16,7 +16,7 @@ Changes are listed in the order they were made, oldest first. Some early decisio
 | Textile Design | `/work/textile` | One project head at a time: Print Design, Surface Design, Weave Design, Craft and Research |
 | Fashion Communication | `/work/fashion` | One project head at a time: Styling, Photography, Branding, Editorial and Art Direction (no projects yet) |
 | Project | `/work/<segment>/<project>` | Project head bar, then the project's details or its scrolling PDF pages |
-| About Me | `/about/me` | A flying flamingo, then Kalyani's introduction, with painted water below |
+| About Me | `/about/me` | Kalyani's introduction, with a painted sky above and painted water below |
 | CV | `/about/cv` | CV file, once added ("My CV will be here soon" until then) |
 | Contact | `/contact` | Email, phone, Instagram and LinkedIn |
 | Flamingo story | `/flamingo-story` | Drinking flamingo with its story starting at its beak, opened from the flamingo on Home |
@@ -433,6 +433,25 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - All the text is now 16px. The first paragraph was slightly larger.
 - Added a line break after "Hello! I'm Kalyani," and made "Textile Design" bold at the same size.
 - Reduced the space above and below the content to make room for the flamingo.
+- *(Flamingo and the space above the label later replaced, see 62.)*
+
+### 62. About Me sky
+
+- Removed the flying flamingo from About Me, along with its image file.
+- Added a watercolour sky at the top of the page, set up exactly like the one on Home. It's at full strength behind the header, then fades out by the "About Me" label. The label is at the same height as "Welcome to Karwaan" on Home. *(Label later made bigger, see 63.)*
+- The header now works like Home's too. There's no line under it when scrolling, the sky shows through it, and the text fades out softly beneath it. The Work and About dropdowns are see-through with a slight blur.
+
+### 63. Bigger About Me label
+
+- Made the "About Me" label at the top of the page 10px bigger (22px, was 12px) and bold.
+- Reduced the space above it by 12px, so the bottom of the label still lines up with the end of the sky. The sky hasn't changed.
+
+### 64. From Waste to Worth project
+
+- Added **From Waste to Worth** (Research), the first project under **Craft and Research**, with its own page made from the 15-page project PDF.
+- The introduction, project details and page descriptions are based on the PDF. The year (2026) is a placeholder.
+- Corrected the text extracted for screen readers, so the tables, diagrams and curved text match the PDF and read in the right order.
+- "Next project" now goes from Agninidra to From Waste to Worth, and then to Gulmohar.
 
 ## Still to do
 
@@ -440,8 +459,7 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - [ ] Confirm the title of `/flamingo-story` ("Why the flamingo?"), which is only there for screen readers.
 - [ ] Add the CV (PDF, PNG or JPG).
 - [ ] Add Fashion Communication projects (there are none yet).
-- [ ] Add Craft and Research projects (there are none yet).
-- [ ] Confirm the project years for Saisei, Gulmohar, Quiet Fields, Agninidra and Jhappi.
+- [ ] Confirm the project years for Saisei, Gulmohar, Quiet Fields, Agninidra, Jhappi and From Waste to Worth.
 - [ ] Confirm that +91 is the right country code for the phone number.
 
 **Design**

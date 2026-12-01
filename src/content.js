@@ -228,6 +228,44 @@ export const projects = [
       "Twill weave variation: bands of brown, yellow and white around a pale diamond-patterned centre, with four colour swatches, a photo of orange flowers against a black-and-white background, a weave diagram and technical details. Shown on two cushions.",
     ],
   },
+  {
+    slug: "from-waste-to-worth",
+    mode: "textile",
+    category: "craft-and-research",
+    title: "From Waste to Worth",
+    subtitle: "Research",
+    year: "2026", // PLACEHOLDER — confirm year
+    summary: "Turning discarded tendu leaves from Solapur's beedi industry into natural dye, eco-prints and a biodegradable bowl.",
+    intro:
+      "Solapur's beedi industry discards large amounts of tendu leaf every year. This research project explores how that waste can become a resource: first as a natural dye and eco-prints for textiles, and then, once the dye has been extracted, as a biodegradable leaf bowl.",
+    facts: [
+      ["Domain", "Research"],
+      ["Material", "Discarded tendu (beedi) leaves"],
+      ["Fabrics", "Cotton, cotton-silk, silk and linen"],
+      ["Techniques", "Natural dyeing, eco-printing, leaf moulding"],
+      ["Outcomes", "Natural dye shade card, eco-prints and a leaf bowl"],
+      ["Year", "2026"], // PLACEHOLDER — confirm year
+    ],
+    // Scrolling pages made from the project PDF (npm run pages -- <pdf> from-waste-to-worth), one description per page.
+    pages: "from-waste-to-worth",
+    pageAlts: [
+      "Title page: From Waste to Worth, Transforming Tendu Leaf Waste into Natural Dyes and Sustainable Products. Above the title, a green logo shows an open hand below a leaf-shaped outline. The project's author and guides are credited below.",
+      "The Hidden Waste in a Major Industry: facts about Solapur's beedi industry on the left, and estimates of its yearly leaf waste on the right, ending with the question “Can this become a resource?”",
+      "Our Idea, Turning Waste into Opportunity: possible uses for beedi leaf waste and the project's goals, with a line drawing of hands working with leaves in the bottom right corner.",
+      "Why Natural Dyes? A three-step diagram joined by a dotted path: the current system of synthetic dyes, the shift to plant-based alternatives, and the opportunity in beedi leaf waste.",
+      "Our Experimental Approach: the steps, a table of the three dye treatments, and the fabrics tested. Five photos show leaves being cut, solutions in a hot water bath, fabric in a dye bath, three flasks of dark and amber liquid, and the leftover leaves.",
+      "Tonal Variations: a table of 12 dye trials on cotton and silk, with and without alum. Each has notes and a fabric photo, in shades from olive green, beige and pale pink to almost colourless.",
+      "Key Observations: a list of five findings on the left, and the result on the right, that beedi leaves produced light to moderate natural shades.",
+      "Preparation of Shade Card Using Beedi Leaves: an introduction, a list of experimental details, the weight of leaves needed for each concentration, and the objective.",
+      "Observation and Process Modification: how acid was used to neutralise the alkaline dye bath, with the steps on the left and the final results on the right.",
+      "Final Shade Card: framed fabric swatches in soft beige, pink and peach. Cotton, cotton-silk and silk each have six, from 0.5% to 5%, and linen has two, at 4% and 5%.",
+      "Eco-Printing Innovation: a five-part fan diagram of the process, from preparing the fabric to revealing the print, around two eco-printed pouches with buttons. Four photos show mordanting, placing the leaves, rolling the fabric and steaming.",
+      "Zero-Waste Product, Beedi Leaf Bowl: a five-part fan diagram with line drawings, from collecting the used leaves to removing the bowl from its mould, around a photo of the finished brown leaf bowl.",
+      "Sustainability Impact: instead of waste, disposal and pollution, the project proposes a path from waste to dye, design, product and value. A box below lists five impacts.",
+      "Future Scope: a diagram linking “What can be done next?” to five ideas, beside the words “A local sustainable innovation model”.",
+      "Conclusion: beedi leaf waste as a regenerative material resource, with a box listing the three outcomes: a natural textile dye, botanical surface designs and a biodegradable functional product. It ends with “Thank you!”",
+    ],
+  },
 ];
 
 export { STAGES };
