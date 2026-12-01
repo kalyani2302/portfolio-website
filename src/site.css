@@ -338,16 +338,33 @@ html { scroll-padding-top: 73px; } /* in-page jumps land below the header */
 .nav-wash { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 .site-nav--wash:not(.is-scrolled) .nav-wash { visibility: hidden; }
 
-/* ---- Home: painted water and lotuses below the footer ---- */
-/* Edge to edge and flush with the bottom of the page: the negative margins undo .site-footer's padding.
-   The image has a clear background. On narrow screens it keeps its height and crops from the left,
-   so the lotuses on the right stay in view. */
-.footer-water {
-  height: max(112px, 10.2vw); /* 10.2vw is the image's own shape (2000 × 204) */
-  margin: var(--space-5) calc(-1 * var(--space-5)) calc(-1 * var(--space-5));
+/* ---- Home footer: contact links set in painted water ---- */
+/* Edge to edge and flush with the bottom of the page. The image has a clear background. On narrower
+   screens it keeps its height and crops from the left, so the lotuses on the right stay in view.
+   The links sit to the left of the lotuses, lined up with the header. They're charcoal because
+   terracotta is too faint against the water. */
+.water-footer {
+  --link: var(--charcoal);
+  --water-h: max(112px, 10.2vw); /* 10.2vw is the image's own shape (2000 × 204) */
+  display: flex; align-items: flex-end;
+  min-height: var(--water-h);
+  /* Centres the line of links about 60% of the way down, where the water runs right across */
+  padding: 0 max(var(--space-5), calc((100% - var(--container-max)) / 2)) calc(var(--water-h) * .4 - 11px);
   background: url("./assets/home/lotus-water.webp") right bottom / cover no-repeat;
-  pointer-events: none;
+  font-size: 14px; line-height: 22px;
+}
+.water-footer .kw-link:hover { text-decoration-thickness: 2px; }
+/* Too narrow for the links to fit beside the lotuses: a second stretch of water, from the left
+   of the same painting, continues below the lotuses and holds the links. */
+@media (max-width: 720px) {
+  .water-footer {
+    min-height: 176px;
+    padding-bottom: 30px;
+    background:
+      url("./assets/home/lotus-water.webp") right top / auto 112px no-repeat,
+      url("./assets/home/lotus-water.webp") -60px bottom / auto 104px no-repeat;
+  }
 }
 @media (max-width: 640px) {
-  .footer-water { margin: var(--space-4) calc(-1 * var(--space-3)) calc(-1 * var(--space-4)); }
+  .water-footer { padding-left: var(--space-3); padding-right: var(--space-3); }
 }

@@ -12,7 +12,7 @@ Changes are listed in the order they were made, oldest first. Some early decisio
 
 | Page | Address | What it shows |
 | --- | --- | --- |
-| Home | `/` | Karwaan logo, greeting and personal introduction, followed by the footer |
+| Home | `/` | Karwaan logo, greeting and personal introduction, with the contact links set in painted water below |
 | Textile Design | `/work/textile` | One project head at a time: Print Design, Surface Design, Weave Design, Craft and Research |
 | Fashion Communication | `/work/fashion` | One project head at a time: Styling, Photography, Branding, Editorial and Art Direction (no projects yet) |
 | Project | `/work/<segment>/<project>` | Project head bar, then the project's details or its scrolling PDF pages |
@@ -255,6 +255,13 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 
 - Made the home page logo smaller again: 68px tall on computers and tablets (was 80px), and 52px on phones (was 60px).
 - Halved the gap between the logo and the "Welcome to Karwaan" line: 12px on computers and tablets (was 24px), and 8px on phones (was 16px).
+
+### 36. Home footer set in the water
+
+- On the home page only, removed the footer's divider line and copyright line.
+- Moved the email, phone and Instagram links into the painted water, to the left of the lotuses. On phones, the water continues below the lotuses and the links sit there.
+- These links are charcoal on the home page, because terracotta is hard to read against the water.
+- All other pages keep the same footer: divider line, terracotta links and copyright line.
 
 ## Still to do
 
