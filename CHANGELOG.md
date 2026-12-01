@@ -16,14 +16,14 @@ Changes are listed in the order they were made, oldest first. Some early decisio
 | Textile Design | `/work/textile` | One project head at a time: Print Design, Surface Design, Weave Design, Craft and Research |
 | Fashion Communication | `/work/fashion` | One project head at a time: Styling, Photography, Branding, Editorial and Art Direction (no projects yet) |
 | Project | `/work/<segment>/<project>` | Project head bar, then the project's details or its scrolling PDF pages |
-| About Me | `/about/me` | Bio and philosophy |
+| About Me | `/about/me` | Kalyani's introduction, with painted water below |
 | CV | `/about/cv` | CV file, once added ("My CV will be here soon" until then) |
-| Contact | `/contact` | Email, phone, Instagram and LinkedIn placeholder |
+| Contact | `/contact` | Email, phone, Instagram and LinkedIn |
 | Flamingo story | `/flamingo-story` | Drinking flamingo with its story starting at its beak, opened from the flamingo on Home |
 
 The header has **Kalyani Jakhete** on the left, and **Home**, **Work** (Textile Design, Fashion Communication), **About** (About Me, CV) and **Contact** on the right. It stays on screen while scrolling. Phones use the same one-line layout, with slightly smaller text. The Karwaan logo appears only on the home page.
 
-The footer has the email, phone and Instagram links. On Home and About Me they're set in painted water, with a different painting on each page. On every other page they sit below a trail of flamingo footprints, with the copyright line.
+On Home, the footer has the email, phone and Instagram links, set in painted water. On About Me, it's just painted water, using a different painting. On every other page, the links sit below a trail of flamingo footprints, with the copyright line. Contact's footer has only the footprints and the copyright line.
 
 The project head bar is fully persistent on the Work pages. On project pages it hides when you scroll down and returns when you scroll up.
 
@@ -79,7 +79,7 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - Email set to kalyanijakhete@gmail.com.
 - Phone added: 7020852707, tappable on phones and dialling with the +91 country code.
 - Instagram set to @kalyani_jakhete.
-- LinkedIn shows "Coming soon" with no link until the profile exists.
+- LinkedIn shows "Coming soon" with no link until the profile exists. *(Link later added, see 56.)*
 - The footer shows email, phone and Instagram.
 
 ### 8. Background colour
@@ -132,7 +132,7 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 
 - Added a dropdown under **About** with **About Me** and **CV**.
 - Replaced the single About page with two pages: `/about/me` and `/about/cv`.
-- About Me holds the bio and philosophy.
+- About Me holds the bio and philosophy. *(Later replaced, see 60.)*
 - The CV page is ready to show a PDF or image, with enlarging. The old typed placeholder CV was removed.
 - Old `/about` links now go to About Me.
 - The conversion command now accepts PNG, JPG and WebP as well as PDF.
@@ -389,7 +389,7 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 
 - Replaced the line above the footer with a trail of watercolour flamingo footprints, on every page except Home. Home's footer is unchanged. *(About Me later changed, see 55.)*
 - Removed the image's cream background. The footprints are slightly see-through, so each page's own background colour shows through.
-- The trail is as wide as the old line. It shows 15 footprints on laptops, 10 on screens up to 960px wide and 7 on phones, so they don't get tiny. None are cut off.
+- The trail is as wide as the old line. It shows 15 footprints on laptops, 10 on screens up to 960px wide and 7 on phones, so they don't get tiny. None are cut off. *(Sizes later changed, see 59.)*
 
 ### 55. About Me footer set in water
 
@@ -398,14 +398,38 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - Removed the painting's white background and trimmed the thin ends of the water, so it runs from edge to edge.
 - On screens up to 720px wide, the larger lotus and its bud are on top. A second stretch of the same water below holds the links.
 - Added 40px between the philosophy section and the footer, so the flower bud has some space above it.
+- *(Links, philosophy section and phone layout later removed, see 60.)*
+
+### 56. LinkedIn link
+
+- On the Contact page, replaced LinkedIn's "Coming soon" with a "View profile" link, in the same style as the other contact details. It opens Kalyani's LinkedIn profile in a new tab.
+- The footer links are unchanged: email, phone and Instagram. *(Later removed from Contact, see 58.)*
+
+### 57. Shorter Contact heading
+
+- Removed "or just say hi" from the Contact page heading, which is now just "Let's connect".
+
+### 58. Contact footer without links
+
+- Removed the email, phone and Instagram links from the Contact page's footer, as the page already lists them. The footprints and copyright line stay. Other pages' footers are unchanged.
+
+### 59. Smaller footprint divider
+
+- Made the footprints in the footer divider smaller on every page that has them. The trail is still as wide as the page content, so it now has more footprints. None are cut off.
+- Laptops and desktops show 19 footprints (was 15), each about 20% smaller. Screens from 481px to 960px wide show 13 (was 10, or 7 up to 640px). Phones up to 480px wide show 10 (was 7), each about 30% smaller.
+- Extended the image by repeating its first four footprints at the end, with the same spacing.
+
+### 60. About Me reworked
+
+- Replaced the old bio with Kalyani's new five-paragraph introduction. It comes straight after the small "About Me" label.
+- Removed the "The Designer in Transit" heading and the green philosophy section. The "About Me" label looks the same, but it's now the page's main heading for screen readers and search engines.
+- Removed the contact links from the footer. The lotus water stays. On screens up to 720px wide, it no longer has the second stretch of water that held the links.
 
 ## Still to do
 
 **Content from Kalyani**
 - [ ] Confirm the title of `/flamingo-story` ("Why the flamingo?"), which is only there for screen readers.
 - [ ] Add the CV (PDF, PNG or JPG).
-- [ ] Add the LinkedIn profile once it's created.
-- [ ] Replace the placeholder philosophy quote and text on About Me.
 - [ ] Add Fashion Communication projects (there are none yet).
 - [ ] Add Craft and Research projects (there are none yet).
 - [ ] Confirm the project years for Saisei, Gulmohar, Quiet Fields, Agninidra and Jhappi.

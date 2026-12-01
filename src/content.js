@@ -13,10 +13,10 @@ export const person = {
   ],
   email: "kalyanijakhete@gmail.com",
   phone: { display: "7020852707", tel: "+917020852707" }, // tel: assumes an Indian (+91) mobile number
+  // The Contact page shows each handle as a link. With footer: false, it isn't in the footer.
   socials: [
     { label: "Instagram", handle: "@kalyani_jakhete", href: "https://www.instagram.com/kalyani_jakhete/" },
-    // PLACEHOLDER — the profile doesn't exist yet. Once it does, set href to its URL and handle to the name shown.
-    { label: "LinkedIn", handle: "Coming soon", href: null },
+    { label: "LinkedIn", handle: "View profile", href: "https://www.linkedin.com/in/kalyani-jakhete-a1098a259", footer: false },
   ],
 };
 
@@ -232,18 +232,14 @@ export const projects = [
 
 export { STAGES };
 
-export const about = {
-  heading: "The Designer in Transit",
-  bio: [
-    "I'm Kalyani Jakhete, a textile design student at NIFT Mumbai. I work at the intersection of craft, material research, travel and visual storytelling.",
-    "My practice is shaped by journeys, people and places, often translating lived experiences into textiles, surfaces and forms.",
-  ],
-  philosophy: {
-    // PLACEHOLDER — write in your own words
-    quote: "Every journey leaves a thread behind; my work is learning to weave them together.",
-    text: "Karwaan means a caravan — a group travelling together. I see each project the same way: makers, materials, places and stories moving forward side by side.",
-  },
-};
+// The About Me page, one paragraph per entry.
+export const about = [
+  "Hello! I'm Kalyani, a Textile Design student at NIFT Mumbai, a curious mind, an avid explorer and someone who finds joy in the little things.",
+  "I'm the kind of person who notices interesting patterns on a building, gets fascinated by a local craft, takes far too many photographs and comes back from a trip with a head full of ideas. I love observing the world around me and collecting little bits of inspiration from the people I meet, places I visit and things I stumble upon.",
+  "Design, for me, is all about exploring and experimenting. I enjoy getting my hands dirty, playing with materials, trying unfamiliar techniques and finding beauty in unexpected things. From natural dyes and material explorations to traditional crafts and innovative ways of making, I'm always curious to see where an idea might take me.",
+  "Textiles are at the heart of what I do, but my interests often wander into research, photography, visual storytelling and everything in between. I love bringing these different experiences together and translating them into ideas, experiments and designs.",
+  "I'm a little curious, endlessly fascinated by the world around me and always excited to see where the next idea takes me.",
+];
 
 export const projectsFor = (mode) => projects.filter((p) => p.mode === mode);
 export const categoryLabel = (mode, id) => modes[mode].categories.find((c) => c.id === id)?.label ?? "";

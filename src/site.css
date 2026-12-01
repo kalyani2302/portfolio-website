@@ -33,7 +33,6 @@ ul { padding: 0; list-style: none; }
 /* ---- Shared layout ---- */
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin-top: var(--space-5); }
 .prose { max-width: var(--text-measure); display: grid; gap: var(--space-3); justify-items: start; }
-.two-col { display: grid; grid-template-columns: 5fr 7fr; gap: var(--space-6); align-items: start; }
 
 /* ---- Hero (home) ---- */
 /* The space above the "Welcome to Karwaan" line is always --space-8 (--space-7 on phones), logo
@@ -154,7 +153,6 @@ a.work-head { display: flex; align-items: center; text-decoration: none; }
 
 .quote-section { text-align: center; }
 .pull-quote { max-width: 28ch; margin: 0 auto; font-size: 26px; line-height: 36px; }
-.pull-quote--start { margin: 0; }
 .next-project .kw-eyebrow { margin-bottom: var(--space-4); }
 .next-project__card { max-width: 380px; }
 
@@ -168,24 +166,24 @@ a.work-head { display: flex; align-items: center; text-decoration: none; }
 /* ---- Footer ---- */
 .site-footer { padding: 0 var(--space-5) var(--space-5); }
 .site-footer__inner { max-width: var(--container-max); margin: 0 auto; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-3) var(--space-5); font-size: 14px; line-height: 22px; }
-/* A trail of flamingo footprints divides the footer from the page. The image is 1534 × 73, with 15
+/* A trail of flamingo footprints divides the footer from the page. The image is 1958 × 73, with 19
    footprints and a clear background. --trail is how much of its width to show. Smaller screens show
    fewer footprints, so they don't get tiny. Each value ends in a gap, so none are cut off. */
 .site-footer__inner::before {
-  --trail: 1534; /* all 15 */
+  --trail: 1958; /* all 19 */
   content: ""; flex: 0 0 100%;
   aspect-ratio: var(--trail) / 73;
   margin-bottom: calc(var(--space-4) - var(--space-3)); /* with the row gap, --space-4 above the links */
-  background: url("./assets/footer/footprints.webp") left top / calc(153400% / var(--trail)) auto no-repeat;
+  background: url("./assets/footer/footprints.webp") left top / calc(195800% / var(--trail)) auto no-repeat;
 }
-@media (max-width: 960px) { .site-footer__inner::before { --trail: 1002; } } /* 10 footprints */
-@media (max-width: 640px) { .site-footer__inner::before { --trail: 699; } } /* 7 footprints */
+@media (max-width: 960px) { .site-footer__inner::before { --trail: 1327; } } /* 13 footprints */
+@media (max-width: 480px) { .site-footer__inner::before { --trail: 1002; } } /* 10 footprints */
 .site-footer__links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
 .site-footer__note { margin-left: auto; }
 
 /* ---- Tablet ---- */
 @media (max-width: 960px) {
-  .two-col, .project-head__body { grid-template-columns: 1fr; gap: var(--space-5); }
+  .project-head__body { grid-template-columns: 1fr; gap: var(--space-5); }
   .stage { grid-template-columns: 4ch 1fr; }
   .stage__text { grid-column: 2; }
 }
@@ -211,9 +209,6 @@ a.work-head { display: flex; align-items: center; text-decoration: none; }
   .contact-list > div { grid-template-columns: 1fr; gap: 0; }
   .contact-list dd { font-size: 17px; }
 }
-
-/* A contact channel that isn't set up yet */
-.contact-list__pending { font-family: var(--font-accent); font-style: italic; }
 
 /* ---- Header: Work menu ---- */
 .nav-item { position: relative; display: flex; align-items: flex-start; }
@@ -397,25 +392,12 @@ html { scroll-padding-top: 73px; } /* in-page jumps land below the header */
   .water-footer { padding-left: var(--space-3); padding-right: var(--space-3); }
 }
 
-/* ---- About Me footer: the same, with its own painting ---- */
-/* This water has lotuses at both ends, so the links are centred in the clear water between them.
-   The whole painting always shows, at its own shape. */
-.water-footer.water-footer--about {
-  --water-h: 9.94vw; /* the image's own shape (1530 × 152) */
-  justify-content: center;
-  margin-top: var(--space-5); /* space between the page's last section and the flower bud */
-  background: url("./assets/footer/lotus-water-about.webp") center bottom / 100% auto no-repeat;
+/* ---- About Me footer: just painted water ---- */
+/* Edge to edge and flush with the bottom of the page, like Home's. The whole painting shows, at its
+   own shape (1530 × 152). */
+.about-water {
+  height: 9.94vw;
+  background: url("./assets/footer/lotus-water-about.webp") left bottom / auto 100% no-repeat;
 }
-.water-footer--about .site-footer__links { justify-content: center; }
-/* Too narrow for the links to fit between the lotuses: the larger lotus is on top. Below it, a
-   second stretch of water, from the middle of the same painting, holds the links. It grows with
-   the screen, so the lotuses and lily pads at either end stay out of view. */
-@media (max-width: 720px) {
-  .water-footer.water-footer--about {
-    --lower-h: max(104px, 19.2vw);
-    min-height: calc(72px + var(--lower-h));
-    background:
-      url("./assets/footer/lotus-water-about.webp") left top / auto 112px no-repeat,
-      url("./assets/footer/lotus-water-about.webp") 54% bottom / auto var(--lower-h) no-repeat;
-  }
-}
+/* Narrower screens: it stops shrinking and crops from the right, so the larger lotus stays in view */
+@media (max-width: 720px) { .about-water { height: 112px; } }

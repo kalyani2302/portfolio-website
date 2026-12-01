@@ -3,7 +3,6 @@ import { person } from "../content.js";
 import { emailLink } from "../email.js";
 
 // Email, phone and social links, for the Contact page.
-// A social without an href (not set up yet) shows as plain text instead of a link.
 export default function ContactList() {
   return (
     <dl className="contact-list">
@@ -18,13 +17,7 @@ export default function ContactList() {
       {person.socials.map((s) => (
         <div key={s.label}>
           <dt>{s.label}</dt>
-          <dd>
-            {s.href ? (
-              <TextLink href={s.href} target="_blank" rel="noopener noreferrer">{s.handle}</TextLink>
-            ) : (
-              <span className="contact-list__pending">{s.handle}</span>
-            )}
-          </dd>
+          <dd><TextLink href={s.href} target="_blank" rel="noopener noreferrer">{s.handle}</TextLink></dd>
         </div>
       ))}
     </dl>
