@@ -1,0 +1,53 @@
+/* The flamingo in the home page footer */
+
+.water-footer { position: relative; }
+
+/* --u is one pixel of the 204px-tall lotus painting at its current size, so the flamingo
+   stays in the same place beside the lotuses on every screen. */
+.flamingo {
+  --u: calc(var(--water-h) / 204);
+  --bird-h: calc(var(--u) * 330);
+  position: absolute; z-index: 1;
+  right: calc(var(--u) * 3);
+  top: calc(var(--u) * 100 - var(--bird-h)); /* the foot stands in the water */
+  width: calc(var(--bird-h) * 404 / 900); height: var(--bird-h);
+}
+.flamingo__bird { position: absolute; inset: 0; padding: 0; border: 0; background: none; cursor: pointer; border-radius: var(--radius-md); -webkit-tap-highlight-color: transparent; }
+.flamingo__bird:focus-visible { outline: 2px solid var(--charcoal); outline-offset: 2px; }
+.flamingo__img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.flamingo__img--awake, .flamingo.is-awake .flamingo__img--asleep { visibility: hidden; }
+.flamingo.is-awake .flamingo__img--awake { visibility: visible; }
+
+/* Thought bubble, to the left of the awake flamingo's head, with two small circles leading to it */
+.flamingo__thought {
+  --link: var(--terracotta);
+  position: absolute; top: 0; right: calc(100% + 18px);
+  width: 236px;
+  background: var(--background); border: 1px solid var(--soft-pink); border-radius: 28px;
+  text-align: center;
+  opacity: 0; visibility: hidden; transform: translateY(4px);
+  transition: opacity 150ms ease, transform 150ms ease, visibility 0s linear 150ms;
+}
+.flamingo.is-awake .flamingo__thought {
+  opacity: 1; visibility: visible; transform: none;
+  transition: opacity 150ms ease, transform 150ms ease, visibility 0s;
+}
+.flamingo__thought::before, .flamingo__thought::after {
+  content: ""; position: absolute;
+  background: var(--background); border: 1px solid var(--soft-pink); border-radius: 50%;
+}
+.flamingo__thought::before { width: 12px; height: 12px; right: -11px; top: 60%; }
+.flamingo__thought::after { width: 7px; height: 7px; right: -21px; top: 48%; }
+/* The link fills the bubble, so a click between its two lines of text still counts */
+.flamingo__link { display: block; padding: 12px 18px; border-radius: inherit; color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.flamingo__link:hover { color: var(--charcoal); }
+.flamingo__link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+
+@media (max-width: 640px) {
+  .flamingo { --bird-h: calc(var(--u) * 280); } /* stays clear of the text above on phones */
+  .flamingo__thought { width: 216px; right: calc(100% + 14px); }
+  .flamingo__link { padding: 10px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flamingo__thought, .flamingo.is-awake .flamingo__thought { transition: none; transform: none; }
+}

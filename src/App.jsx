@@ -10,6 +10,7 @@ import AboutMe from "./pages/AboutMe.jsx";
 import CV from "./pages/CV.jsx";
 import Contact from "./pages/Contact.jsx";
 import NotFound from "./pages/NotFound.jsx";
+import { FlamingoStory, STORY_PATH } from "./flamingo/index.js";
 
 export default function App() {
   const { pathname, hash } = useLocation();
@@ -69,6 +70,7 @@ export default function App() {
           <Route path="/about/me" element={<AboutMe />} />
           <Route path="/about/cv" element={<CV />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path={STORY_PATH} element={<FlamingoStory />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

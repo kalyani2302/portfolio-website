@@ -12,13 +12,14 @@ Changes are listed in the order they were made, oldest first. Some early decisio
 
 | Page | Address | What it shows |
 | --- | --- | --- |
-| Home | `/` | Karwaan logo, greeting and personal introduction, with the contact links set in painted water below |
+| Home | `/` | Karwaan logo, greeting and personal introduction, with the contact links and the flamingo set in painted water below |
 | Textile Design | `/work/textile` | One project head at a time: Print Design, Surface Design, Weave Design, Craft and Research |
 | Fashion Communication | `/work/fashion` | One project head at a time: Styling, Photography, Branding, Editorial and Art Direction (no projects yet) |
 | Project | `/work/<segment>/<project>` | Project head bar, then the project's details or its scrolling PDF pages |
 | About Me | `/about/me` | Bio and philosophy |
 | CV | `/about/cv` | CV file, once added ("My CV will be here soon" until then) |
 | Contact | `/contact` | Email, phone, Instagram and LinkedIn placeholder |
+| Flamingo story | `/flamingo-story` | Placeholder ("This story is coming soon"), opened from the flamingo on Home |
 
 The header has **Kalyani Jakhete** on the left, and **Home**, **Work** (Textile Design, Fashion Communication), **About** (About Me, CV) and **Contact** on the right. It stays on screen while scrolling. On phones, the links sit below the name. The Karwaan logo appears only on the home page.
 
@@ -263,9 +264,17 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - These links are charcoal on the home page, because terracotta is hard to read against the water.
 - All other pages keep the same footer: divider line, terracotta links and copyright line.
 
+### 37. Flamingo in the home footer
+
+- Added a sleeping flamingo to the home page footer, standing in the water to the right of the lotuses.
+- It wakes up when hovered over, tapped, or selected with the keyboard. Its feet stay in the same spot when the picture changes.
+- When awake, it shows a thought bubble: "Curious why I'm here? I've got a story to tell!" The whole bubble links to a new page, `/flamingo-story`.
+- That page is a placeholder until the story is written.
+
 ## Still to do
 
 **Content from Kalyani**
+- [ ] Write the flamingo's story for `/flamingo-story`, and confirm the page's title.
 - [ ] Add the CV (PDF, PNG or JPG).
 - [ ] Add the LinkedIn profile once it's created.
 - [ ] Replace the placeholder philosophy quote and text on About Me.

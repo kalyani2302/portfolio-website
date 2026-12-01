@@ -2,6 +2,7 @@ import { useLocation } from "react-router-dom";
 import { TextLink } from "../design-system/index.js";
 import { person } from "../content.js";
 import { emailLink } from "../email.js";
+import { Flamingo } from "../flamingo/index.js";
 
 function FooterLinks() {
   return (
@@ -18,11 +19,12 @@ function FooterLinks() {
 }
 
 export default function Footer() {
-  // Home: just the contact links, set in painted water along the bottom edge of the page.
+  // Home: just the contact links and the flamingo, set in painted water along the bottom edge of the page.
   if (useLocation().pathname === "/") {
     return (
       <footer className="water-footer">
         <FooterLinks />
+        <Flamingo />
       </footer>
     );
   }
