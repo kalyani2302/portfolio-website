@@ -122,7 +122,7 @@ a.work-head { display: flex; align-items: center; text-decoration: none; }
   .work-card { grid-template-columns: 1fr; gap: var(--space-3); }
 }
 @media (max-width: 640px) {
-  :root { --nav-h: 89px; --heads-h: 49px; }
+  :root { --nav-h: 57px; --heads-h: 49px; }
   .work-page { padding: 0 var(--space-3); }
   .work-heads { margin: 0 calc(-1 * var(--space-3)); padding: 0 var(--space-3); }
   .work-modes { padding: var(--space-4) 0 var(--space-3); }
@@ -180,11 +180,6 @@ a.work-head { display: flex; align-items: center; text-decoration: none; }
 
 /* ---- Phone ---- */
 @media (max-width: 640px) {
-  .kw-nav { padding: var(--space-3) var(--space-3); gap: var(--space-2) var(--space-4); }
-  .site-nav .kw-nav__brand { flex: 1 0 100%; }
-  .site-nav .kw-nav__links { margin-left: 0; order: 2; flex: 1 0 100%; gap: var(--space-2) var(--space-4); }
-  .site-nav .kw-mode { order: 3; flex-wrap: wrap; }
-
   .kw-section { padding: var(--space-6) var(--space-3); }
   .hero {
     --logo-h: 52px; --logo-gap: var(--space-2);
@@ -300,9 +295,15 @@ html { scroll-padding-top: 73px; } /* in-page jumps land below the header */
   transition: background-color 400ms ease, border-color 200ms ease;
 }
 .kw-nav.site-nav.is-scrolled { border-bottom-color: var(--soft-pink); }
+/* Phones keep the laptop layout: name on the left, links on the right, all on one line. The text
+   and gaps scale with the screen, so it still fits at 320px. */
 @media (max-width: 640px) {
-  html { scroll-padding-top: 89px; }
-  .kw-nav.site-nav { padding-left: var(--space-3); padding-right: var(--space-3); }
+  html { scroll-padding-top: 57px; }
+  .kw-nav.site-nav { flex-wrap: nowrap; gap: var(--space-2); padding: var(--space-3); }
+  .site-nav .kw-nav__links { flex-wrap: nowrap; gap: clamp(10px, 3.7vw, 24px); }
+  .site-nav .kw-nav__brand, .site-nav .kw-nav__link.kw-link { font-size: clamp(12px, 3.47vw, 15px); white-space: nowrap; }
+  /* The links are near the right edge, so their menus open towards the left */
+  .nav-menu { left: auto; right: calc(-1 * var(--space-4)); }
 }
 @media (prefers-reduced-motion: reduce) { .kw-nav.site-nav { transition: none; } }
 

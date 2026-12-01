@@ -19,9 +19,9 @@ Changes are listed in the order they were made, oldest first. Some early decisio
 | About Me | `/about/me` | Bio and philosophy |
 | CV | `/about/cv` | CV file, once added ("My CV will be here soon" until then) |
 | Contact | `/contact` | Email, phone, Instagram and LinkedIn placeholder |
-| Flamingo story | `/flamingo-story` | Placeholder ("This story is coming soon"), opened from the flamingo on Home |
+| Flamingo story | `/flamingo-story` | Drinking flamingo with its story starting at its beak, opened from the flamingo on Home |
 
-The header has **Kalyani Jakhete** on the left, and **Home**, **Work** (Textile Design, Fashion Communication), **About** (About Me, CV) and **Contact** on the right. It stays on screen while scrolling. On phones, the links sit below the name. The Karwaan logo appears only on the home page.
+The header has **Kalyani Jakhete** on the left, and **Home**, **Work** (Textile Design, Fashion Communication), **About** (About Me, CV) and **Contact** on the right. It stays on screen while scrolling. Phones use the same one-line layout, with slightly smaller text. The Karwaan logo appears only on the home page.
 
 The project head bar is fully persistent on the Work pages. On project pages it hides when you scroll down and returns when you scroll up.
 
@@ -316,10 +316,70 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - Added page descriptions and the PDF's text for screen readers.
 - The year (2026) is a placeholder until confirmed.
 
+### 46. One-line header on phones
+
+- On phones, moved the Home, Work, About and Contact links to the right of the header, on the same line as the name, as on laptops.
+- The header text and the gaps between links now scale with the screen so everything fits. The text is about 13px on most phones, and never smaller than 12px (was 15px). Larger screens are unchanged.
+- The phone header is now 57px tall (was 89px). The watercolour and the project head bar have moved up to match.
+- On phones, the Work and About menus now open towards the left, so they stay on screen.
+
+### 47. Flamingo story page layout
+
+- Laid out `/flamingo-story` from Kalyani's sketch, using the watercolour of the flamingo drinking. The flamingo runs off the left edge of the page.
+- On laptops, the story starts under the beak and spreads out like a ripple: short lines, then long ones, then short again. The water and reflection fade out behind it so it's easy to read.
+- On phones, tablets and windows under 1160px wide, the story sits below the flamingo and all the water below it stays visible.
+- Trimmed the painting and made its white background transparent, so it blends with the site's background.
+- Removed the visible title and "Back to Home" link, which aren't in the sketch. The title is still there for screen readers.
+- The text is a placeholder until the story is added. *(Story added and layout changed, see 48.)*
+
+### 48. Flamingo's story added
+
+- Added Kalyani's story to `/flamingo-story`, replacing the placeholder text.
+- Made the flamingo 40% smaller on every screen size.
+- In landscape windows at least 521px wide, the tip of the beak is now 54% of the way down the screen, a little below the middle.
+- The story now starts just under the beak on all screens at least 521px wide. On phones, only the greeting starts there, and the rest goes below the water.
+- On screens at least 1280px wide, the story's text scales with its width, so the lines should break in the same places and keep the ripple shape. From 861px to 1279px, the lines widen from the beak but don't shorten again at the end. Narrower screens don't use the ripple shape.
+- The water and reflection now fade out behind the story on every screen size.
+- *(Layout, sizes and text colour later changed, see 49.)*
+
+### 49. Story follows the flamingo's neck
+
+- The story now starts where the neck leaves the body, then follows the neck and head down to the beak. The outline was traced from the painting, so it fits at any size. This replaces the ripple shape.
+- Justified the text so it has a straight right edge. On phones, the paragraph beside the head isn't justified, because the space is too narrow and left wide gaps between words.
+- On small screens, long words in that paragraph can split between lines. Short endings such as "Let's go!" stay together.
+- Made the story text slightly smaller: 15–17px on screens at least 861px wide (was about 16–19px), and 14px on smaller screens (was 15px).
+- Changed the story text to aqua blue (#177E89), a richer, darker version of the painted water. Its contrast with the background is 4.7:1, so it's easy to read.
+- Made the flamingo 35% bigger on every screen size. On laptops, its beak is still 54% of the way down the screen. On smaller landscape screens, the beak can be lower so the flamingo fits below the header.
+- Faded out the water to the right of the beak so it isn't behind the text. The ripple around the beak is still there.
+- *(Text position, justification, colour and water later changed, see 50.)*
+
+### 50. Story starts at the beak again
+
+- The story now starts just under the tip of the beak and runs to the right of the water. Once the water ends, the lines start from the normal left edge. That edge lines up with the name in the header, except on very wide, short screens, where it lines up with the beak. This replaces the layout that followed the neck.
+- Justified every paragraph on all screen sizes, including phones.
+- Changed the story text to a deeper aqua (#0E5C6B, was #177E89). Its contrast with the background is now 7.5:1 (was 4.7:1).
+- Brought back the water to the right of the beak, as the text now starts below it. The flamingo and text sizes haven't changed.
+- *(Flamingo size and position, and text shape, later changed, see 51.)*
+
+### 51. Story curves around the water
+
+- Put "I'm a traveller." on its own line in larger Playfair Display. It uses semi-bold italic (600), the boldest Playfair on the site.
+- On screens at least 521px wide, the flamingo now takes up 40% of the screen's width, from the left edge to the front of its head. This makes it bigger on laptops, but smaller on tablets and small windows. On phones, it's still about 59%.
+- On the same screens, moved the flamingo up behind the header. On shorter screens, it moves up further and hides a little of its back, so there's more room for the story. The beak's position now depends on the screen's shape, instead of always being 54% of the way down on laptops.
+- On this page, the header is see-through until the page is scrolled. On phones, the flamingo still starts below it.
+- The story still starts at the beak, but its lines now follow the curve of the water, moving further left until they reach the normal left edge. The water fades out along the same curve.
+- *("I'm a traveller." and paragraph spacing later changed, see 52.)*
+
+### 52. Clearer story paragraphs
+
+- "I'm a traveller." is now the same size as the rest of the story, in regular-weight Playfair italic instead of larger semi-bold italic. It's still on its own line.
+- Added a full line of space between paragraphs, so each one stands apart: about 24–27px on screens at least 861px wide, and 22px on smaller screens (was 8px).
+- On screens at least 861px wide, "you at the next stop!" stays together, so that paragraph doesn't end with just a word or two on its last line.
+
 ## Still to do
 
 **Content from Kalyani**
-- [ ] Write the flamingo's story for `/flamingo-story`, and confirm the page's title.
+- [ ] Confirm the title of `/flamingo-story` ("Why the flamingo?"), which is only there for screen readers.
 - [ ] Add the CV (PDF, PNG or JPG).
 - [ ] Add the LinkedIn profile once it's created.
 - [ ] Replace the placeholder philosophy quote and text on About Me.

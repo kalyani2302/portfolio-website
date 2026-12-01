@@ -1,0 +1,77 @@
+/* The flamingo's story page (/flamingo-story). The story starts at the beak and follows the curve
+   of the water. Below the water, its lines start from the page's normal left edge. */
+
+/* --s is one pixel of Kalyani's 1280px-wide sketch, so it sets the flamingo's size. At that scale
+   the painting is 801 wide and 607 tall, and starts 132 off the left edge of the page. Measured
+   from the left edge of the page, the tip of the beak is at 427 and the front of the head at 494.
+   The tip of the beak is 451 below the top of the painting. */
+.story {
+  --aqua: #0e5c6b; /* a deep version of the painted water's aqua */
+  --edge: var(--space-3);
+  --s: .1193vw;
+  --beak-x: calc(var(--s) * 427);
+  --art-top: calc(var(--nav-h) + var(--space-3)); /* from the top of the screen */
+  position: relative; overflow: hidden;
+  margin-top: calc(var(--nav-h) * -1); /* starts behind the header */
+  min-height: calc(var(--art-top) + var(--s) * 607 + var(--space-5)); /* fits the painting; the story can make it taller */
+}
+/* The header is see-through until the page is scrolled, so the flamingo shows behind it */
+body:has(.story) .kw-nav.site-nav:not(.is-scrolled) { background: transparent; }
+
+.story__art {
+  position: absolute; top: var(--art-top); left: calc(var(--s) * -132);
+  display: block; width: calc(var(--s) * 801); height: auto;
+  /* Keeps everything down to the ripple around the beak, plus an oval of water below it. The rest
+     fades out, so the story is easy to read. The oval matches the one the text wraps around. */
+  --fade:
+    linear-gradient(to bottom, #000 75%, transparent 77.5%),
+    radial-gradient(ellipse 32% 28% at 38% 74%, #000 84%, transparent 99%);
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
+}
+
+.story__text {
+  --start: calc(var(--s) * 463 + 4px); /* from the top of the painting to the first line, just under the beak */
+  position: relative;
+  padding: calc(var(--art-top) + var(--start)) 0 var(--space-5);
+  color: var(--aqua);
+  font-size: 14px; line-height: 22px;
+  text-align: justify;
+  hyphens: manual; /* long words can split where the text has &shy;, which avoids wide gaps on small screens */
+}
+/* An invisible copy of the painting's box, exactly on top of it. The text wraps around an oval in
+   it: the water, from the tip of the beak round to below the reflection. */
+.story__text::before {
+  content: ""; float: left;
+  width: calc(var(--s) * 801); height: calc(var(--s) * 607);
+  margin: calc(var(--start) * -1) 0 0 calc(var(--s) * -132);
+  shape-outside: ellipse(32% 28% at 38% 74%) border-box;
+}
+/* Both sides line up with the header. On screens where the beak is further left than the header's
+   edge, the left side moves in to match the beak. */
+.story__text p {
+  --side: max(var(--edge), calc((100% - var(--container-max)) / 2));
+  padding: 0 var(--side) 0 min(var(--side), var(--beak-x));
+}
+.story__text p + p { margin-top: 1.6em; } /* a full line of space, so each paragraph stands apart */
+.story__traveller { font-family: var(--font-accent); font-style: italic; font-weight: 400; }
+
+@media (min-width: 641px) {
+  .story { --edge: var(--space-5); } /* the same as the header */
+}
+/* Everything except phones: the flamingo takes up 40% of the screen's width, up to the front of its
+   head. It starts near the top of the screen. If that would put the beak more than 60% of the way
+   down, it moves up further, hiding a little of its back (45 at most). */
+@media (min-width: 521px) {
+  .story {
+    --s: calc(40vw / 494);
+    --art-top: max(var(--s) * -45, min(var(--space-2), 60svh - var(--s) * 451));
+  }
+}
+@media (min-width: 861px) {
+  .story__text {
+    font-size: clamp(15px, 1.125vw, 17px); line-height: 1.6;
+    hyphens: none; /* lines are long enough not to need it */
+  }
+  .story__ending { white-space: nowrap; } /* so the last line isn't just a word or two */
+}
