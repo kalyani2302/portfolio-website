@@ -209,7 +209,7 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 
 ### 27. Watercolour extended
 
-- The watercolour now stays at full strength down to the "Welcome to Karwaan" line, then fades out before the introduction's paragraphs.
+- The watercolour now stays at full strength down to the "Welcome to Karwaan" line, then fades out before the introduction's paragraphs. *(Later shortened, see 30.)*
 - The fade follows that line's position on computers, tablets and phones, instead of being a quarter of the screen.
 
 ### 28. Project card fonts swapped
@@ -222,6 +222,12 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - Removed all eight placeholder projects, along with their pages: Ankur, Vasundhara, Journey to the Moon Within, Ganga and the four Fashion Communication placeholders.
 - The site now shows only the real projects: **Gulmohar** and **Quiet Fields** (Print Design) and **Saisei** (Surface Design).
 - Sections without projects show "Projects coming soon." "Next project" links only move between the three real projects.
+
+### 30. Watercolour shortened
+
+- The watercolour now fades out by the "Welcome to Karwaan" line, instead of starting to fade there.
+- It stays at full strength behind the header, then fades in the space above that line.
+- Fixed a faint line under the header that could appear at some zoom levels.
 
 ## Still to do
 

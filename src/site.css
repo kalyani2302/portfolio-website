@@ -317,30 +317,35 @@ html { scroll-padding-top: 73px; } /* in-page jumps land below the header */
   .nav-logo img { height: 40px; }
 }
 
-/* ---- Home: watercolour behind the header and the "Welcome to Karwaan" line ---- */
-/* Full strength down to the bottom of that line, then it fades out, so it melts into whatever
-   the background colour is. It scrolls away with the page. */
+/* ---- Home: watercolour behind the header, down to the "Welcome to Karwaan" line ---- */
+/* Full strength behind the header, then it fades out, ending at the bottom of that line. It melts
+   into whatever the background colour is, and scrolls away with the page. */
 .home-wash {
-  --wash-line: calc(var(--nav-h) + var(--space-8) + 16px); /* header + .hero's top padding + the line itself */
-  --wash-fade: 144px; /* ends before the introduction's paragraphs */
-  --wash-mask: linear-gradient(to bottom,
-    #000 var(--wash-line),
-    rgba(0, 0, 0, .74) calc(var(--wash-line) + var(--wash-fade) * .25),
-    rgba(0, 0, 0, .4) calc(var(--wash-line) + var(--wash-fade) * .5),
-    rgba(0, 0, 0, .12) calc(var(--wash-line) + var(--wash-fade) * .78),
-    transparent);
+  --wash-end: calc(var(--nav-h) + var(--space-8) + 16px); /* header + .hero's top padding + the line itself */
+  --wash-fade: 112px; /* how far above the end the fade starts; keep it below the header */
+  --wash-mask: linear-gradient(to top,
+    transparent,
+    rgba(0, 0, 0, .12) calc(var(--wash-fade) * .22),
+    rgba(0, 0, 0, .4) calc(var(--wash-fade) * .5),
+    rgba(0, 0, 0, .74) calc(var(--wash-fade) * .75),
+    #000 var(--wash-fade));
   position: absolute; top: 0; left: 0; right: 0;
-  height: calc(var(--wash-line) + var(--wash-fade));
+  height: var(--wash-end);
   background: url("./assets/home/watercolour.webp") center top / cover no-repeat;
   -webkit-mask-image: var(--wash-mask);
   mask-image: var(--wash-mask);
   pointer-events: none;
 }
 @media (max-width: 640px) {
-  .home-wash { --wash-line: calc(var(--nav-h) + var(--space-7) + 16px); }
+  .home-wash { --wash-end: calc(var(--nav-h) + var(--space-7) + 16px); }
 }
 /* The introduction sits on top of the watercolour */
 .hero { position: relative; background: transparent; }
-/* The header's matching piece: above its solid ground, below its name, logo and links */
-.nav-wash { position: absolute; inset: 0 0 -1px; z-index: -1; overflow: hidden; pointer-events: none; }
-.is-scrolled .nav-wash { bottom: 0; } /* leave room for the header's rule */
+/* At the top of the page the header is clear, so the watercolour behind it is one unbroken piece
+   (two pieces can show a hairline between them at some zoom levels). Once scrolled, the header
+   turns solid to hide the text beneath it and shows its own matching piece; its rule marks the
+   edge. The switch is instant, so nothing shows through partway. */
+.kw-nav.site-nav--wash { transition: none; }
+.kw-nav.site-nav--wash:not(.is-scrolled) { background: transparent; }
+.nav-wash { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.site-nav--wash:not(.is-scrolled) .nav-wash { visibility: hidden; }

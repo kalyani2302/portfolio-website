@@ -113,8 +113,8 @@ export default function SiteNav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // On Home, the header carries its own piece of the page's watercolour. Moving it with the
-  // scroll keeps the two lined up, while the header still hides the text passing beneath it.
+  // On Home, once scrolled, the header shows its own piece of the page's watercolour. Moving it
+  // with the scroll keeps the two lined up, while the header still hides the text beneath it.
   const isHome = pathname === "/";
   const wash = useRef(null);
   useLayoutEffect(() => {
@@ -128,7 +128,7 @@ export default function SiteNav() {
   }, [isHome]);
 
   return (
-    <header className={`kw-nav site-nav${scrolled && !onWorkHeads ? " is-scrolled" : ""}`}>
+    <header className={`kw-nav site-nav${isHome ? " site-nav--wash" : ""}${scrolled && !onWorkHeads ? " is-scrolled" : ""}`}>
       {isHome && (
         <div className="nav-wash" aria-hidden="true">
           <div ref={wash} className="home-wash" />
