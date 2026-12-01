@@ -14,7 +14,7 @@ Changes are listed in the order they were made, oldest first. Some early decisio
 | --- | --- | --- |
 | Home | `/` | Greeting, personal introduction and contact details |
 | Textile Design | `/work/textile` | One project head at a time: Print Design, Surface Design, Weave Design, Craft and Research |
-| Fashion Communication | `/work/fashion` | One project head at a time: Styling, Photography, Branding, Editorial and Art Direction (placeholders for now) |
+| Fashion Communication | `/work/fashion` | One project head at a time: Styling, Photography, Branding, Editorial and Art Direction (no projects yet) |
 | Project | `/work/<segment>/<project>` | Project head bar, then the project's details or its scrolling PDF pages |
 | About Me | `/about/me` | Bio and philosophy |
 | CV | `/about/cv` | CV file, once added ("My CV will be here soon" until then) |
@@ -217,16 +217,21 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - On all Work page cards, the project name is now in Playfair italic and the subheading is in Futura.
 - The subheading is now 12px, the same size as the year. The colours are unchanged.
 
+### 29. Placeholder projects removed
+
+- Removed all eight placeholder projects, along with their pages: Ankur, Vasundhara, Journey to the Moon Within, Ganga and the four Fashion Communication placeholders.
+- The site now shows only the real projects: **Gulmohar** and **Quiet Fields** (Print Design) and **Saisei** (Surface Design).
+- Sections without projects show "Projects coming soon." "Next project" links only move between the three real projects.
+
 ## Still to do
 
 **Content from Kalyani**
 - [ ] Add the CV (PDF, PNG or JPG).
 - [ ] Add the LinkedIn profile once it's created.
 - [ ] Replace the placeholder philosophy quote and text on About Me.
-- [ ] Add real Fashion Communication projects (all four are placeholders).
-- [ ] Fill in the project stories for Ankur, Vasundhara, Journey to the Moon Within and Ganga.
-- [ ] Replace or confirm the placeholder quote on Ankur.
-- [ ] Confirm the project years, including Saisei, Gulmohar and Quiet Fields.
+- [ ] Add Fashion Communication projects (there are none yet).
+- [ ] Add Weave Design and Craft and Research projects (there are none yet).
+- [ ] Confirm the project years for Saisei, Gulmohar and Quiet Fields.
 - [ ] Confirm that +91 is the right country code for the phone number.
 
 **Design**

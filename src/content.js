@@ -46,58 +46,11 @@ export const modes = {
 };
 
 const STAGES = ["Concept", "Research", "Process", "Development", "Final Outcome"];
-const todo = (stage) => `${stage} — add this part of the project story here.`;
 
-// Each project page follows: Concept · Research · Process · Development · Final Outcome.
+// Real projects only. A head with no projects shows "Projects coming soon."
+// A project with "pages" shows its PDF pages. Without it, add "stages": { Concept: "…", Research: "…", … }
+// with text for each stage above.
 export const projects = [
-  {
-    slug: "ankur",
-    mode: "textile",
-    category: "craft-and-research",
-    title: "Ankur",
-    subtitle: "A New Beginning",
-    year: "2026",
-    summary: "Solapuri craft revival through design, material and market linkages.",
-    intro: "A design-led intervention to revive the Solapuri wall hanging craft through material, colour and product diversification.",
-    facts: [
-      ["Domain", "Craft Revival"],
-      ["Material", "Waste Yarn, Natural Dyes"],
-      ["Process", "Research, Design, Testing"],
-      ["Year", "2026"],
-    ],
-    quote: "Revival is not about preserving a craft as it was, but giving it a reason to continue.", // PLACEHOLDER
-    stages: {
-      Concept: "The Solapuri wall hanging craft is an endangered tradition, challenged by ageing artisans, limited successors and a declining market.",
-      Research: todo("Research"),
-      Process: "Combining research, material experimentation and a design-led business model to create a sustainable and viable future.",
-      Development: todo("Development"),
-      "Final Outcome": todo("Final outcome"),
-    },
-  },
-  {
-    slug: "vasundhara",
-    mode: "textile",
-    category: "weave-design",
-    title: "Vasundhara",
-    subtitle: "Rooted in Earth",
-    year: "2026", // PLACEHOLDER — confirm year
-    summary: "A weaving collection rooted in earth and its textures.",
-    intro: "A weaving collection rooted in earth and its textures.",
-    facts: [["Domain", "Weaving"]],
-    stages: Object.fromEntries(STAGES.map((s) => [s, todo(s)])),
-  },
-  {
-    slug: "journey-to-the-moon-within",
-    mode: "textile",
-    category: "print-design",
-    title: "Journey to the Moon Within",
-    subtitle: "Print and Surface",
-    year: "2025", // PLACEHOLDER — confirm year
-    summary: "Astrotourism-inspired print and surface exploration.",
-    intro: "An astrotourism-inspired exploration of print and surface.",
-    facts: [["Domain", "Print Design"]],
-    stages: Object.fromEntries(STAGES.map((s) => [s, todo(s)])),
-  },
   {
     slug: "gulmohar",
     mode: "textile",
@@ -187,18 +140,6 @@ export const projects = [
     ],
   },
   {
-    slug: "ganga",
-    mode: "textile",
-    category: "craft-and-research",
-    title: "Ganga",
-    subtitle: "A River Narrative",
-    year: "2025", // PLACEHOLDER — confirm year
-    summary: "A textile narrative of a river, its people and ongoing life.",
-    intro: "A textile narrative of a river, its people and ongoing life.",
-    facts: [["Domain", "Textile Narrative"]],
-    stages: Object.fromEntries(STAGES.map((s) => [s, todo(s)])),
-  },
-  {
     slug: "saisei",
     mode: "textile",
     category: "surface-design",
@@ -226,25 +167,6 @@ export const projects = [
       "Three photos of the model by the sea: the patchwork side from the back, the indigo khadi side from the front, and the patchwork side from the front.",
     ],
   },
-
-  // Fashion Communication — PLACEHOLDER projects, one per category. Replace with real work.
-  ...[
-    ["styling", "Styling project", "A styling story — add a one-line description."],
-    ["photography", "Photography project", "A photography series — add a one-line description."],
-    ["branding", "Branding project", "A brand identity — add a one-line description."],
-    ["editorial-and-art-direction", "Editorial project", "An editorial and art direction piece — add a one-line description."],
-  ].map(([category, title, summary]) => ({
-    slug: `fashion-${category}`,
-    mode: "fashion",
-    category,
-    title,
-    subtitle: "Coming soon",
-    year: "2026",
-    summary,
-    intro: summary,
-    facts: [["Domain", modes.fashion.categories.find((c) => c.id === category).label]],
-    stages: Object.fromEntries(STAGES.map((s) => [s, todo(s)])),
-  })),
 ];
 
 export { STAGES };
