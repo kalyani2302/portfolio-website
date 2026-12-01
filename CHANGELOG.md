@@ -246,6 +246,11 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - The logo now appears only once, above the "Welcome to Karwaan" line on the home page.
 - It's larger than before: 96px tall on computers and tablets, and 72px on phones. The line and the watercolour's fade haven't moved.
 
+### 34. Footer name removed, logo made smaller
+
+- Removed the name "Kalyani Jakhete" from the left of the footer on every page. The "© 2026 Kalyani Jakhete" line stays.
+- Made the home page logo slightly smaller: 80px tall on computers and tablets (was 96px), and 60px on phones (was 72px).
+
 ## Still to do
 
 **Content from Kalyani**

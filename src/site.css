@@ -36,10 +36,15 @@ ul { padding: 0; list-style: none; }
 .two-col { display: grid; grid-template-columns: 5fr 7fr; gap: var(--space-6); align-items: start; }
 
 /* ---- Hero (home) ---- */
-/* Padding + logo + logo margin add up to --space-8 (--space-7 on phones). The watercolour's
-   --wash-end relies on that total to find the "Welcome to Karwaan" line, so keep them in step. */
-.hero { padding-top: var(--space-5); padding-bottom: var(--space-8); text-align: center; }
-.hero__logo { display: block; width: auto; height: 96px; margin: 0 auto var(--space-4); }
+/* The space above the "Welcome to Karwaan" line is always --space-8 (--space-7 on phones), logo
+   included: the top padding takes up whatever the logo and its margin leave. The watercolour's
+   --wash-end uses the same total, so resizing the logo moves neither the line nor the fade. */
+.hero {
+  --logo-h: 80px; --logo-gap: var(--space-4);
+  padding-top: calc(var(--space-8) - var(--logo-h) - var(--logo-gap)); padding-bottom: var(--space-8);
+  text-align: center;
+}
+.hero__logo { display: block; width: auto; height: var(--logo-h); margin: 0 auto var(--logo-gap); }
 .hero .kw-eyebrow { margin-bottom: var(--space-4); }
 .hero__intro { max-width: var(--text-measure); margin: var(--space-5) auto 0; display: grid; gap: var(--space-3); }
 
@@ -163,7 +168,6 @@ a.work-head { display: flex; align-items: center; text-decoration: none; }
 /* ---- Footer ---- */
 .site-footer { padding: 0 var(--space-5) var(--space-5); }
 .site-footer__inner { max-width: var(--container-max); margin: 0 auto; border-top: 1px solid var(--sage-green); padding-top: var(--space-4); display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-3) var(--space-5); font-size: 14px; line-height: 22px; }
-.site-footer__brand { font-family: var(--font-display); font-size: 18px; font-weight: 500; letter-spacing: .02em; }
 .site-footer__links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
 .site-footer__note { margin-left: auto; }
 
@@ -182,8 +186,10 @@ a.work-head { display: flex; align-items: center; text-decoration: none; }
   .site-nav .kw-mode { order: 3; flex-wrap: wrap; }
 
   .kw-section { padding: var(--space-6) var(--space-3); }
-  .hero { padding-top: var(--space-3); padding-bottom: var(--space-7); }
-  .hero__logo { height: 72px; margin-bottom: var(--space-3); }
+  .hero {
+    --logo-h: 60px; --logo-gap: var(--space-3);
+    padding-top: calc(var(--space-7) - var(--logo-h) - var(--logo-gap)); padding-bottom: var(--space-7);
+  }
   .page-head { padding-top: var(--space-5); }
   .stages { padding-left: var(--space-3); padding-right: var(--space-3); }
   .site-footer { padding: 0 var(--space-3) var(--space-4); }

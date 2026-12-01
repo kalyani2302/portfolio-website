@@ -9,7 +9,6 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="site-footer__inner">
-        <p className="site-footer__brand">{person.name}</p>
         <ul className="site-footer__links">
           <li><TextLink {...emailLink}>{person.email}</TextLink></li>
           <li><TextLink href={`tel:${person.phone.tel}`}>{person.phone.display}</TextLink></li>
