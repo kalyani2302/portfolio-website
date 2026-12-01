@@ -2,7 +2,6 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { TextLink } from "../design-system/index.js";
 import { modes, person } from "../content.js";
-import logo from "../assets/brand/karwaan-logo.webp";
 
 // The site header. It uses the design system's NavBar markup and classes (kw-nav…), and adds
 // menus, which NavBar doesn't support. "Work" and "About" aren't pages of their own: each opens
@@ -135,9 +134,6 @@ export default function SiteNav() {
         </div>
       )}
       <span className="kw-nav__brand">{person.name}</span>
-      <div className="nav-logo">
-        <img src={logo} width="530" height="293" alt="Karwaan" />
-      </div>
       <nav className="kw-nav__links" aria-label="Primary">
         {LINKS.map((l) =>
           l.menu ? (

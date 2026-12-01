@@ -2,11 +2,11 @@ import { TextLink } from "../design-system/index.js";
 import { person } from "../content.js";
 import { emailLink } from "../email.js";
 
-// Email, phone and social links — shared by the Home and Contact pages.
+// Email, phone and social links, for the Contact page.
 // A social without an href (not set up yet) shows as plain text instead of a link.
-export default function ContactList({ className = "" }) {
+export default function ContactList() {
   return (
-    <dl className={`contact-list ${className}`}>
+    <dl className="contact-list">
       <div>
         <dt>Email</dt>
         <dd><TextLink {...emailLink}>{person.email}</TextLink></dd>

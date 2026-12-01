@@ -32,12 +32,14 @@ ul { padding: 0; list-style: none; }
 
 /* ---- Shared layout ---- */
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin-top: var(--space-5); }
-.actions--center { justify-content: center; }
 .prose { max-width: var(--text-measure); display: grid; gap: var(--space-3); justify-items: start; }
 .two-col { display: grid; grid-template-columns: 5fr 7fr; gap: var(--space-6); align-items: start; }
 
 /* ---- Hero (home) ---- */
-.hero { padding-top: var(--space-8); padding-bottom: var(--space-8); text-align: center; }
+/* Padding + logo + logo margin add up to --space-8 (--space-7 on phones). The watercolour's
+   --wash-end relies on that total to find the "Welcome to Karwaan" line, so keep them in step. */
+.hero { padding-top: var(--space-5); padding-bottom: var(--space-8); text-align: center; }
+.hero__logo { display: block; width: auto; height: 96px; margin: 0 auto var(--space-4); }
 .hero .kw-eyebrow { margin-bottom: var(--space-4); }
 .hero__intro { max-width: var(--text-measure); margin: var(--space-5) auto 0; display: grid; gap: var(--space-3); }
 
@@ -45,12 +47,6 @@ ul { padding: 0; list-style: none; }
 .page-head { padding-top: var(--space-6); }
 .page-head .kw-eyebrow { margin-bottom: var(--space-4); }
 .page-head__intro { max-width: var(--text-measure); margin-top: var(--space-4); }
-
-/* ---- Project grid ---- */
-.closing { padding-bottom: var(--space-8); }
-.home-contact { padding-top: 0; }
-.home-contact .kw-sh { border-top: 1px solid var(--soft-pink); padding-top: var(--space-7); max-width: none; }
-.home-contact__list { margin-left: auto; margin-right: auto; width: 100%; }
 
 /* ---- Work: a segment (/work/textile, /work/fashion) ---- */
 :root { --nav-h: 73px; --heads-h: 57px; }
@@ -186,7 +182,8 @@ a.work-head { display: flex; align-items: center; text-decoration: none; }
   .site-nav .kw-mode { order: 3; flex-wrap: wrap; }
 
   .kw-section { padding: var(--space-6) var(--space-3); }
-  .hero { padding-top: var(--space-7); padding-bottom: var(--space-7); }
+  .hero { padding-top: var(--space-3); padding-bottom: var(--space-7); }
+  .hero__logo { height: 72px; margin-bottom: var(--space-3); }
   .page-head { padding-top: var(--space-5); }
   .stages { padding-left: var(--space-3); padding-right: var(--space-3); }
   .site-footer { padding: 0 var(--space-3) var(--space-4); }
@@ -302,26 +299,11 @@ html { scroll-padding-top: 73px; } /* in-page jumps land below the header */
 }
 @media (prefers-reduced-motion: reduce) { .kw-nav.site-nav { transition: none; } }
 
-/* ---- Header logo: centred between the name and the nav links ---- */
-.kw-nav.site-nav { display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); }
-.site-nav .kw-nav__brand { justify-self: start; }
-.site-nav .kw-nav__links { justify-self: end; margin-left: 0; }
-/* The negative margins let the logo stand taller than the text without changing the header height */
-.nav-logo { margin: -16px 0; }
-.nav-logo img { display: block; width: auto; height: 56px; }
-@media (max-width: 640px) {
-  /* Phones have no room for a true centre: name on the left, logo on the right, links below */
-  .kw-nav.site-nav { grid-template-columns: 1fr auto; row-gap: var(--space-2); column-gap: var(--space-2); }
-  .site-nav .kw-nav__links { grid-column: 1 / -1; justify-self: start; }
-  .nav-logo { margin: -8px 0; }
-  .nav-logo img { height: 40px; }
-}
-
 /* ---- Home: watercolour behind the header, down to the "Welcome to Karwaan" line ---- */
 /* Full strength behind the header, then it fades out, ending at the bottom of that line. It melts
    into whatever the background colour is, and scrolls away with the page. */
 .home-wash {
-  --wash-end: calc(var(--nav-h) + var(--space-8) + 16px); /* header + .hero's top padding + the line itself */
+  --wash-end: calc(var(--nav-h) + var(--space-8) + 16px); /* header + the space above the line (see .hero) + the line itself */
   --wash-fade: 112px; /* how far above the end the fade starts; keep it below the header */
   --wash-mask: linear-gradient(to top,
     transparent,

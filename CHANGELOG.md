@@ -12,7 +12,7 @@ Changes are listed in the order they were made, oldest first. Some early decisio
 
 | Page | Address | What it shows |
 | --- | --- | --- |
-| Home | `/` | Greeting, personal introduction and contact details |
+| Home | `/` | Karwaan logo, greeting and personal introduction, followed by the footer |
 | Textile Design | `/work/textile` | One project head at a time: Print Design, Surface Design, Weave Design, Craft and Research |
 | Fashion Communication | `/work/fashion` | One project head at a time: Styling, Photography, Branding, Editorial and Art Direction (no projects yet) |
 | Project | `/work/<segment>/<project>` | Project head bar, then the project's details or its scrolling PDF pages |
@@ -20,7 +20,7 @@ Changes are listed in the order they were made, oldest first. Some early decisio
 | CV | `/about/cv` | CV file, once added ("My CV will be here soon" until then) |
 | Contact | `/contact` | Email, phone, Instagram and LinkedIn placeholder |
 
-The header has **Kalyani Jakhete** on the left, the **Karwaan logo** in the centre, and **Home**, **Work** (Textile Design, Fashion Communication), **About** (About Me, CV) and **Contact** on the right. It stays on screen while scrolling. On phones, the logo sits at the right of the top row, with the links below.
+The header has **Kalyani Jakhete** on the left, and **Home**, **Work** (Textile Design, Fashion Communication), **About** (About Me, CV) and **Contact** on the right. It stays on screen while scrolling. On phones, the links sit below the name. The Karwaan logo appears only on the home page.
 
 The project head bar is fully persistent on the Work pages. On project pages it hides when you scroll down and returns when you scroll up.
 
@@ -68,7 +68,7 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 ### 6. Home page simplified
 
 - Removed all Work references from Home: featured projects, navigation panels and the "Follow my footprints" button.
-- Home now holds only the introduction and contact details.
+- Home now holds only the introduction and contact details. *(Contact details later removed, see 32.)*
 - Added a shared contact list used by both Home and Contact.
 
 ### 7. Real contact details
@@ -182,7 +182,7 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 
 ### 23. Karwaan logo
 
-- Added the Karwaan logo to the header, centred between the name and the nav links on desktop.
+- Added the Karwaan logo to the header, centred between the name and the nav links on desktop. *(Later moved to Home, see 33.)*
 - Cropped the logo and made its background transparent so it works on both the main and mint backgrounds.
 - The logo links to the home page. It is 56px tall on desktop and 40px on phones, and the header height is unchanged.
 - On phones, the logo sits at the right of the top row, as Kalyani confirmed.
@@ -235,6 +235,17 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - Trimmed the empty space above the water and made the white background transparent, so it blends with the site's background.
 - On phones, the painting is cropped from the left so the lotuses stay visible.
 
+### 32. Contact details removed from Home
+
+- Removed the "Let's connect" section from the home page, including its contact details and "Write to me" button.
+- The footer now comes straight after the introduction. Its email, phone and Instagram links are unchanged, and so is the Contact page.
+
+### 33. Logo moved to Home
+
+- Removed the Karwaan logo from the header on every page. The name stays on the left and the links on the right.
+- The logo now appears only once, above the "Welcome to Karwaan" line on the home page.
+- It's larger than before: 96px tall on computers and tablets, and 72px on phones. The line and the watercolour's fade haven't moved.
+
 ## Still to do
 
 **Content from Kalyani**
@@ -248,7 +259,6 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 
 **Design**
 - [ ] Add project images to the cards (Phase 2).
-- [ ] Consider a header version of the logo, since its thin "Karwaan...." script is faint at small sizes.
 - [ ] Decide whether the footsteps should return somewhere on the site.
 
 **Before publishing**
