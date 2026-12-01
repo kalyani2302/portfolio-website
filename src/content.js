@@ -232,9 +232,9 @@ export const projects = [
 
 export { STAGES };
 
-// The About Me page, one paragraph per entry.
+// The About Me page, one paragraph per entry. \n starts a new line, and text between ** marks is bold.
 export const about = [
-  "Hello! I'm Kalyani, a Textile Design student at NIFT Mumbai, a curious mind, an avid explorer and someone who finds joy in the little things.",
+  "Hello! I'm Kalyani,\na **Textile Design** student at NIFT Mumbai, a curious mind, an avid explorer and someone who finds joy in the little things.",
   "I'm the kind of person who notices interesting patterns on a building, gets fascinated by a local craft, takes far too many photographs and comes back from a trip with a head full of ideas. I love observing the world around me and collecting little bits of inspiration from the people I meet, places I visit and things I stumble upon.",
   "Design, for me, is all about exploring and experimenting. I enjoy getting my hands dirty, playing with materials, trying unfamiliar techniques and finding beauty in unexpected things. From natural dyes and material explorations to traditional crafts and innovative ways of making, I'm always curious to see where an idea might take me.",
   "Textiles are at the heart of what I do, but my interests often wander into research, photography, visual storytelling and everything in between. I love bringing these different experiences together and translating them into ideas, experiments and designs.",

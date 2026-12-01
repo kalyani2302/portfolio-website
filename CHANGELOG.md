@@ -16,7 +16,7 @@ Changes are listed in the order they were made, oldest first. Some early decisio
 | Textile Design | `/work/textile` | One project head at a time: Print Design, Surface Design, Weave Design, Craft and Research |
 | Fashion Communication | `/work/fashion` | One project head at a time: Styling, Photography, Branding, Editorial and Art Direction (no projects yet) |
 | Project | `/work/<segment>/<project>` | Project head bar, then the project's details or its scrolling PDF pages |
-| About Me | `/about/me` | Kalyani's introduction, with painted water below |
+| About Me | `/about/me` | A flying flamingo, then Kalyani's introduction, with painted water below |
 | CV | `/about/cv` | CV file, once added ("My CV will be here soon" until then) |
 | Contact | `/contact` | Email, phone, Instagram and LinkedIn |
 | Flamingo story | `/flamingo-story` | Drinking flamingo with its story starting at its beak, opened from the flamingo on Home |
@@ -424,6 +424,15 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - Replaced the old bio with Kalyani's new five-paragraph introduction. It comes straight after the small "About Me" label.
 - Removed the "The Designer in Transit" heading and the green philosophy section. The "About Me" label looks the same, but it's now the page's main heading for screen readers and search engines.
 - Removed the contact links from the footer. The lotus water stays. On screens up to 720px wide, it no longer has the second stretch of water that held the links.
+- *(Text layout later changed, see 61.)*
+
+### 61. About Me centred, with a flying flamingo
+
+- Centred everything on About Me.
+- Added a watercolour of a flying flamingo above the "About Me" label, like the logo above "Welcome to Karwaan" on Home. It's 380px wide, or 74% of the content width on phones. Its white background is removed.
+- All the text is now 16px. The first paragraph was slightly larger.
+- Added a line break after "Hello! I'm Kalyani," and made "Textile Design" bold at the same size.
+- Reduced the space above and below the content to make room for the flamingo.
 
 ## Still to do
 
