@@ -349,3 +349,17 @@ html { scroll-padding-top: 73px; } /* in-page jumps land below the header */
 .kw-nav.site-nav--wash:not(.is-scrolled) { background: transparent; }
 .nav-wash { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
 .site-nav--wash:not(.is-scrolled) .nav-wash { visibility: hidden; }
+
+/* ---- Home: painted water and lotuses below the footer ---- */
+/* Edge to edge and flush with the bottom of the page: the negative margins undo .site-footer's padding.
+   The image has a clear background. On narrow screens it keeps its height and crops from the left,
+   so the lotuses on the right stay in view. */
+.footer-water {
+  height: max(112px, 10.2vw); /* 10.2vw is the image's own shape (2000 × 204) */
+  margin: var(--space-5) calc(-1 * var(--space-5)) calc(-1 * var(--space-5));
+  background: url("./assets/home/lotus-water.webp") right bottom / cover no-repeat;
+  pointer-events: none;
+}
+@media (max-width: 640px) {
+  .footer-water { margin: var(--space-4) calc(-1 * var(--space-3)) calc(-1 * var(--space-4)); }
+}

@@ -1,8 +1,11 @@
+import { useLocation } from "react-router-dom";
 import { TextLink } from "../design-system/index.js";
 import { person } from "../content.js";
 import { emailLink } from "../email.js";
 
 export default function Footer() {
+  const isHome = useLocation().pathname === "/";
+
   return (
     <footer className="site-footer">
       <div className="site-footer__inner">
@@ -18,6 +21,8 @@ export default function Footer() {
         </ul>
         <p className="site-footer__note">© {new Date().getFullYear()} {person.name}</p>
       </div>
+      {/* Home only: painted water and lotuses along the bottom edge of the page */}
+      {isHome && <div className="footer-water" aria-hidden="true" />}
     </footer>
   );
 }

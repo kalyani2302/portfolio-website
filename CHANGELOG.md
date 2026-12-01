@@ -229,6 +229,12 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - It stays at full strength behind the header, then fades in the space above that line.
 - Fixed a faint line under the header that could appear at some zoom levels.
 
+### 31. Lotus painting below the footer
+
+- Added the watercolour water and lotuses below the footer, across the full width of the page, on the home page only.
+- Trimmed the empty space above the water and made the white background transparent, so it blends with the site's background.
+- On phones, the painting is cropped from the left so the lotuses stay visible.
+
 ## Still to do
 
 **Content from Kalyani**
