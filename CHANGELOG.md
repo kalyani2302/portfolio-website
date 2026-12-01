@@ -453,6 +453,12 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - Corrected the text extracted for screen readers, so the tables, diagrams and curved text match the PDF and read in the right order.
 - "Next project" now goes from Agninidra to From Waste to Worth, and then to Gulmohar.
 
+### 65. Gulmohar card image
+
+- The Gulmohar card on the Work page now shows one of the collection's prints behind its text. The image is blurred, with a soft 70% layer of the page colour over it, so the text stays easy to read.
+- On cards with an image, the "Print Design" subheading is a deeper terracotta, as the usual one is too faint against the image. It has a contrast of at least 4.8:1, and the other text at least 9:1.
+- Other projects can have a card image too, by adding a "cover" image in `src/content.js`.
+
 ## Still to do
 
 **Content from Kalyani**
@@ -463,7 +469,7 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - [ ] Confirm that +91 is the right country code for the phone number.
 
 **Design**
-- [ ] Add project images to the cards (Phase 2).
+- [ ] Add images to the other project cards (Gulmohar has one).
 
 **Before publishing**
 - [ ] Replace the Futura font files with a licensed web version, or remove them so Jost takes over.

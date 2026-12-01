@@ -98,7 +98,12 @@ function Segment({ mode }) {
           {items.length ? (
             <div className="work-cards">
               {items.map((p) => (
-                <a key={p.slug} href={`/work/${p.mode}/${p.slug}`} className={`work-card work-card--${mode.tone}`}>
+                <a
+                  key={p.slug}
+                  href={`/work/${p.mode}/${p.slug}`}
+                  className={`work-card work-card--${mode.tone}${p.cover ? " work-card--cover" : ""}`}
+                >
+                  {p.cover && <img className="work-card__cover" src={p.cover} alt="" loading="lazy" />}
                   <div>
                     <p className="kw-eyebrow">{p.year}</p>
                     <h2 className="work-card__title">

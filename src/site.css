@@ -129,6 +129,21 @@ a.work-head { display: flex; align-items: center; text-decoration: none; }
 .work-card__sub { display: block; margin-top: var(--space-1); font-family: var(--font-display); font-style: normal; font-size: 12px; line-height: 16px; }
 .work-card__desc { max-width: var(--text-measure); font-size: 19px; line-height: 30px; }
 .work-empty { padding: var(--space-5) 0; }
+/* A card with a cover image: the image is blurred, with a 70% layer of the page colour over it, so
+   the text stays easy to read. The subheading is a deeper terracotta here, as the usual one is too
+   faint against the image. With these settings, the subheading has a contrast of at least 4.8:1 and
+   the rest of the text at least 9:1. */
+.work-card--cover { position: relative; overflow: hidden; isolation: isolate; }
+.work-card--cover::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: color-mix(in srgb, var(--background) 70%, transparent);
+}
+.work-card__cover {
+  position: absolute; inset: -24px; z-index: -2; /* extends past the edges, so the blur doesn't fade them */
+  width: calc(100% + 48px); height: calc(100% + 48px); object-fit: cover;
+  filter: blur(8px);
+}
+.work-card--cover .work-card__sub { color: color-mix(in srgb, var(--terracotta) 55%, var(--charcoal)); }
 
 @media (max-width: 860px) {
   .work-heads__list { justify-content: flex-start; }

@@ -1,6 +1,8 @@
 // All site copy lives here. Edit this file to change text, projects or links.
 // Entries marked PLACEHOLDER are stand-ins — replace them with real details.
 
+import gulmoharCover from "./assets/projects/gulmohar/cover.webp";
+
 export const person = {
   name: "Kalyani Jakhete",
   firstName: "Kalyani",
@@ -48,6 +50,7 @@ export const modes = {
 const STAGES = ["Concept", "Research", "Process", "Development", "Final Outcome"];
 
 // Real projects only. A head with no projects shows "Projects coming soon."
+// A project with "cover" shows that image, blurred, behind its card on the Work page.
 // A project with "pages" shows its PDF pages. Without it, add "stages": { Concept: "…", Research: "…", … }
 // with text for each stage above.
 export const projects = [
@@ -59,6 +62,7 @@ export const projects = [
     subtitle: "Print Design",
     year: "2026", // PLACEHOLDER — confirm year
     summary: "A hand-drawn print collection in memory of a childhood corner beneath two Gulmohar trees.",
+    cover: gulmoharCover, // one of the collection's prints
     intro:
       "Inspired by a peaceful corner of a childhood farmhouse, where a small Ganesh temple stood between two big Gulmohar trees and a swing hung nearby. The place was lost to road widening, but it lives on in these prints.",
     facts: [
