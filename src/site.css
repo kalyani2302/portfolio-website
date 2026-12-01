@@ -40,7 +40,7 @@ ul { padding: 0; list-style: none; }
    included: the top padding takes up whatever the logo and its margin leave. The watercolour's
    --wash-end uses the same total, so resizing the logo moves neither the line nor the fade. */
 .hero {
-  --logo-h: 80px; --logo-gap: var(--space-4);
+  --logo-h: 68px; --logo-gap: 12px;
   padding-top: calc(var(--space-8) - var(--logo-h) - var(--logo-gap)); padding-bottom: var(--space-8);
   text-align: center;
 }
@@ -187,7 +187,7 @@ a.work-head { display: flex; align-items: center; text-decoration: none; }
 
   .kw-section { padding: var(--space-6) var(--space-3); }
   .hero {
-    --logo-h: 60px; --logo-gap: var(--space-3);
+    --logo-h: 52px; --logo-gap: var(--space-2);
     padding-top: calc(var(--space-7) - var(--logo-h) - var(--logo-gap)); padding-bottom: var(--space-7);
   }
   .page-head { padding-top: var(--space-5); }
