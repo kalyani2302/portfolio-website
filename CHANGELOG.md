@@ -194,6 +194,13 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - Added page descriptions and the PDF's text for screen readers.
 - The year (2026) is a placeholder until confirmed.
 
+### 25. Quiet Fields project added from PDF
+
+- Added the project **Quiet Fields**, with the subheading **Wallpaper Design**, under Print Design.
+- Its 31 PDF pages appear as a scrolling sequence at `/work/textile/quiet-fields`, in the same format as Saisei and Gulmohar.
+- Added page descriptions and the PDF's text for screen readers.
+- The year (2026) is a placeholder until confirmed.
+
 ## Still to do
 
 **Content from Kalyani**
@@ -203,7 +210,7 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - [ ] Add real Fashion Communication projects (all four are placeholders).
 - [ ] Fill in the project stories for Ankur, Vasundhara, Journey to the Moon Within and Ganga.
 - [ ] Replace or confirm the placeholder quote on Ankur.
-- [ ] Confirm the project years, including Saisei and Gulmohar.
+- [ ] Confirm the project years, including Saisei, Gulmohar and Quiet Fields.
 - [ ] Confirm that +91 is the right country code for the phone number.
 
 **Design**
