@@ -18,7 +18,7 @@ Changes are listed in the order they were made, oldest first. Some early decisio
 | Project | `/work/<segment>/<project>` | Project head bar, then the project's details or its scrolling PDF pages |
 | About Me | `/about/me` | Kalyani's introduction, with a painted sky above and painted water below |
 | CV | `/about/cv` | CV file, once added ("My CV will be here soon" until then) |
-| Contact | `/contact` | Email, phone, Instagram and LinkedIn |
+| Contact | `/contact` | A flamingo's neck from the top of the page, then email, phone, Instagram and LinkedIn |
 | Flamingo story | `/flamingo-story` | Drinking flamingo with its story starting at its beak, opened from the flamingo on Home |
 
 The header has **Kalyani Jakhete** on the left, and **Home**, **Work** (Textile Design, Fashion Communication), **About** (About Me, CV) and **Contact** on the right. It stays on screen while scrolling. Phones use the same one-line layout, with slightly smaller text. The Karwaan logo appears only on the home page.
@@ -458,6 +458,26 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - The Gulmohar card on the Work page now shows one of the collection's prints behind its text. The image is blurred, with a soft 70% layer of the page colour over it, so the text stays easy to read.
 - On cards with an image, the "Print Design" subheading is a deeper terracotta, as the usual one is too faint against the image. It has a contrast of at least 4.8:1, and the other text at least 9:1.
 - Other projects can have a card image too, by adding a "cover" image in `src/content.js`.
+- *(Layer later made 75%, see 68.)*
+
+### 66. Contact details in two columns
+
+- On the Contact page, arranged email, phone, Instagram and LinkedIn in two columns across the page, with each label above its link. This fills the empty space on the right. Phones keep a single column, as two columns would break the email address across lines.
+- Removed the line above the contact details.
+- Removed the "Write to me" button, as the email link does the same job.
+- Added a closing line below the contact details: "If my journey spoke to you, let's connect." It's in the same style as the line under the heading.
+
+### 67. Contact flamingo
+
+- Added a watercolour flamingo neck to the top of the Contact page. It comes down from the top edge, and its beak ends just above the middle of "connect" in "Let's connect". Removed the image's white background and the strip of water below the beak.
+- The beak tip is 8px above the word on laptops and tablets, and about 5px above it on phones. It stays over the middle of the word at every screen width. The flamingo is 200px wide on laptops and tablets, and 140px on phones.
+- Moved the heading down to make room for the neck.
+- The header now works like Home's on this page. There's no line under it when scrolling, the flamingo shows through it, and the Work and About dropdowns are see-through.
+
+### 68. Quiet Fields card image
+
+- The Quiet Fields card on the Work page now shows the collection's painting of a boat among lotuses, blurred behind its text, like the Gulmohar card.
+- This painting is darker, so the layer of page colour over card images is now 75% (was 70%) on every card with an image. The subheading has a contrast of at least 4.6:1, and the other text at least 8.8:1.
 
 ## Still to do
 
@@ -469,7 +489,7 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - [ ] Confirm that +91 is the right country code for the phone number.
 
 **Design**
-- [ ] Add images to the other project cards (Gulmohar has one).
+- [ ] Add images to the other project cards (Gulmohar and Quiet Fields have one).
 
 **Before publishing**
 - [ ] Replace the Futura font files with a licensed web version, or remove them so Jost takes over.

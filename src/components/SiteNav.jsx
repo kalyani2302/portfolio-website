@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import { TextLink } from "../design-system/index.js";
 import { modes, person } from "../content.js";
 import { STORY_PATH, StoryArt } from "../flamingo/index.js";
+import ContactFlamingo from "./ContactFlamingo.jsx";
 
 // The site header. It uses the design system's NavBar markup and classes (kw-nav…), and adds
 // menus, which NavBar doesn't support. "Work" and "About" aren't pages of their own: each opens
@@ -113,12 +114,12 @@ export default function SiteNav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // On Home, About Me and the flamingo's story page, once scrolled, the header shows its own piece
+  // On Home, About Me, Contact and the flamingo's story page, once scrolled, the header shows its own piece
   // of the page's painting. Moving it with the scroll keeps the two lined up, while the header
   // still hides the text beneath it.
   const path = pathname.replace(/(.)\/$/, "$1"); // ignores a "/" at the end
   const isStory = path === STORY_PATH;
-  const washClass = { "/": "page-wash", "/about/me": "page-wash page-wash--about", [STORY_PATH]: "story-wash" }[path];
+  const washClass = { "/": "page-wash", "/about/me": "page-wash page-wash--about", "/contact": "contact-wash-layer", [STORY_PATH]: "story-wash" }[path];
   const hasWash = Boolean(washClass);
   const wash = useRef(null);
   useLayoutEffect(() => {
@@ -137,6 +138,7 @@ export default function SiteNav() {
         <div className="nav-wash" aria-hidden="true">
           <div ref={wash} className={washClass}>
             {isStory && <StoryArt alt="" />}
+            {path === "/contact" && <ContactFlamingo />}
           </div>
         </div>
       )}

@@ -2,6 +2,7 @@
 // Entries marked PLACEHOLDER are stand-ins — replace them with real details.
 
 import gulmoharCover from "./assets/projects/gulmohar/cover.webp";
+import quietFieldsCover from "./assets/projects/quiet-fields/cover.webp";
 
 export const person = {
   name: "Kalyani Jakhete",
@@ -98,6 +99,7 @@ export const projects = [
     subtitle: "Wallpaper Design",
     year: "2026", // PLACEHOLDER — confirm year
     summary: "A hand-drawn wallpaper collection inspired by India's golden fields, floating markets and quiet waters.",
+    cover: quietFieldsCover, // the collection's lotus boat painting
     intro:
       "Quiet Fields turns the natural patterns of Indian farming into wallpapers. From golden wheat fields to the floating markets of Dal Lake and the backwaters of Kerala, the collection brings the harmony and understated beauty of rural landscapes indoors.",
     facts: [

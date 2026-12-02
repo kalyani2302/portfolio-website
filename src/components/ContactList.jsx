@@ -2,7 +2,7 @@ import { TextLink } from "../design-system/index.js";
 import { person } from "../content.js";
 import { emailLink } from "../email.js";
 
-// Email, phone and social links, for the Contact page.
+// Email, phone and social links, for the Contact page, in two columns (one on phones).
 export default function ContactList() {
   return (
     <dl className="contact-list">

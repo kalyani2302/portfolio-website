@@ -129,14 +129,15 @@ a.work-head { display: flex; align-items: center; text-decoration: none; }
 .work-card__sub { display: block; margin-top: var(--space-1); font-family: var(--font-display); font-style: normal; font-size: 12px; line-height: 16px; }
 .work-card__desc { max-width: var(--text-measure); font-size: 19px; line-height: 30px; }
 .work-empty { padding: var(--space-5) 0; }
-/* A card with a cover image: the image is blurred, with a 70% layer of the page colour over it, so
+/* A card with a cover image: the image is blurred, with a 75% layer of the page colour over it, so
    the text stays easy to read. The subheading is a deeper terracotta here, as the usual one is too
-   faint against the image. With these settings, the subheading has a contrast of at least 4.8:1 and
-   the rest of the text at least 9:1. */
+   faint against the image. With these settings, on the Gulmohar and Quiet Fields images, the
+   subheading has a contrast of at least 4.6:1 and the rest of the text at least 8.8:1. Check new
+   images the same way, especially dark ones. */
 .work-card--cover { position: relative; overflow: hidden; isolation: isolate; }
 .work-card--cover::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background: color-mix(in srgb, var(--background) 70%, transparent);
+  background: color-mix(in srgb, var(--background) 75%, transparent);
 }
 .work-card__cover {
   position: absolute; inset: -24px; z-index: -2; /* extends past the edges, so the blur doesn't fade them */
@@ -186,9 +187,20 @@ a.work-head { display: flex; align-items: center; text-decoration: none; }
 .next-project__card { max-width: 380px; }
 
 /* ---- Contact ---- */
-.contact { padding-bottom: var(--space-8); }
-.contact-list { display: grid; gap: var(--space-3); margin-top: var(--space-6); max-width: var(--text-measure); border-top: 1px solid var(--soft-pink); padding-top: var(--space-4); }
-.contact-list > div { display: grid; grid-template-columns: 12ch 1fr; gap: var(--space-3); align-items: baseline; }
+/* The flamingo's beak ends just above the middle of "connect" in the heading (see .contact-wash).
+   The space above the heading makes room for its neck: it puts the top of the word's lowercase
+   letters 8px below the tip of the beak. --cf-w is the flamingo's width. The beak tip is 1.6823
+   widths down from the top of the image, and 0.6276 widths in from its left. The heading's lowercase
+   letters start --cf-x-top below the top of its line, and the label above it takes up 40px. */
+:root { --cf-w: 200px; --cf-font: 64px; --cf-x-top: 22px; --cf-gap: 8px; --cf-edge: max(var(--space-5), (100% - var(--container-max)) / 2); }
+.page-head.contact {
+  padding-top: calc(var(--cf-w) * 1.6823 + var(--cf-gap) - var(--cf-x-top) - 40px - var(--nav-h));
+  padding-bottom: var(--space-8);
+}
+.contact__closing { margin-top: var(--space-6); max-width: var(--text-measure); }
+/* Two columns, each with a label above its link */
+.contact-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-6); margin-top: var(--space-6); }
+.contact-list > div { display: grid; gap: var(--space-1); align-content: start; }
 .contact-list dt { font-family: var(--font-display); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
 .contact-list dd { font-size: 19px; line-height: 30px; overflow-wrap: anywhere; }
 
@@ -235,7 +247,8 @@ a.work-head { display: flex; align-items: center; text-decoration: none; }
   .hero__intro { font-size: 15px; line-height: 24px; text-wrap: balance; } /* no single words on the last line */
   .stage { grid-template-columns: 1fr; gap: var(--space-2); }
   .stage__text { grid-column: auto; }
-  .contact-list > div { grid-template-columns: 1fr; gap: 0; }
+  .contact-list { grid-template-columns: 1fr; gap: var(--space-4); }
+  .contact-list > div { gap: 0; }
   .contact-list dd { font-size: 17px; }
 }
 
@@ -368,8 +381,8 @@ html { scroll-padding-top: 73px; } /* in-page jumps land below the header */
   .page-wash { --wash-end: calc(var(--nav-h) + var(--space-7) + 16px); }
 }
 /* The text sits on top of the watercolour */
-.hero, .about-me { position: relative; background: transparent; }
-/* On Home, About Me and the flamingo's story page, the header has no ground or rule of its own, so
+.hero, .about-me, .contact { position: relative; background: transparent; }
+/* On Home, About Me, Contact and the flamingo's story page, the header has no ground or rule of its own, so
    nothing cuts through the painting. Once scrolled, .nav-wash hides the content passing beneath it: a solid
    ground with its own matching piece of the painting. Its bottom edge fades out, so content softly
    disappears under the header. That, and starting 2px above the screen, leaves no edge to show up
@@ -432,3 +445,16 @@ html { scroll-padding-top: 73px; } /* in-page jumps land below the header */
 }
 /* Narrower screens: it stops shrinking and crops from the right, so the larger lotus stays in view */
 @media (max-width: 720px) { .about-water { height: 112px; } }
+
+/* ---- Contact: flamingo neck from the top of the page ---- */
+/* Its beak tip is over the middle of "connect", 3.7 font sizes in from the heading's left edge
+   (--cf-edge, the page's text edge). The header has a matching copy (.contact-wash-layer). */
+.contact-wash, .contact-wash-layer { position: absolute; top: 0; left: 0; right: 0; pointer-events: none; }
+.contact-wash__bird {
+  position: absolute; top: 0;
+  left: calc(var(--cf-edge) + var(--cf-font) * 3.7 - var(--cf-w) * 0.6276);
+  width: var(--cf-w); height: auto;
+}
+@media (max-width: 640px) {
+  :root { --cf-w: 140px; --cf-font: 44px; --cf-x-top: 18px; --cf-gap: 6px; --cf-edge: var(--space-3); }
+}
