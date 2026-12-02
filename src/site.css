@@ -57,7 +57,7 @@ ul { padding: 0; list-style: none; }
    Home (see .hero), so the sky (.page-wash) ends at the label in the same way. The label's line is
    28px tall and Home's is 16px, so the space above is 12px less. */
 .page-head.about-me { padding-top: calc(var(--space-8) - 12px); padding-bottom: var(--space-6); text-align: center; }
-.about-me .kw-eyebrow { font-size: 22px; line-height: 28px; font-weight: 700; }
+.about-me .kw-eyebrow, .cv-head .kw-eyebrow { font-size: 22px; line-height: 28px; font-weight: 700; }
 @media (max-width: 640px) { .page-head.about-me { padding-top: calc(var(--space-7) - 12px); } }
 .about-me__text {
   max-width: var(--text-measure); margin: 0 auto;
@@ -306,7 +306,7 @@ a.work-head { display: flex; align-items: center; text-decoration: none; }
 @media (max-width: 640px) { .hero__greeting { font-size: 24px; line-height: 32px; } }
 
 /* CV page: the document sits in a narrower, reading-width column */
-.cv-head { padding-bottom: var(--space-5); }
+.cv-head { padding-bottom: var(--space-5); text-align: center; }
 .doc--cv .doc-pages { max-width: 880px; }
 .doc--cv { padding-bottom: var(--space-7); }
 @media (min-width: 641px) { .viewer__img--portrait { max-width: 1100px; } }

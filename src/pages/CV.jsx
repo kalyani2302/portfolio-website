@@ -1,4 +1,4 @@
-import { Highlight, Section } from "../design-system/index.js";
+import { Section } from "../design-system/index.js";
 import ProjectPages from "../components/ProjectPages.jsx";
 import { person } from "../content.js";
 import { getPages } from "../projectPages.js";
@@ -10,10 +10,8 @@ export default function CV() {
   return (
     <>
       <Section className="page-head cv-head">
-        <p className="kw-eyebrow">CV</p>
-        <h1 className="t-display">
-          Curriculum <Highlight>vitae</Highlight>
-        </h1>
+        {/* The page's only heading: the same larger, bold label style as "About me" */}
+        <h1 className="kw-eyebrow">My resume</h1>
         {!hasCV && <p className="t-body-lg page-head__intro">My CV will be here soon.</p>}
       </Section>
       {hasCV && (

@@ -545,6 +545,11 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 
 - Set each project's year, replacing the placeholders: Gulmohar 2024, Quiet Fields 2025, Agninidra 2025, From Waste to Worth 2025, Enough 2025, Jhappi 2026 and Saisei 2026 (was 2025). The years show on the Work page cards, in each project's details and on "Next project" links.
 
+### 77. "My resume" heading on the CV page
+
+- Replaced the small "CV" label and the large "Curriculum vitae" heading with one heading, "My resume", in the same larger, bold label style as "About me", centred above the resume.
+- The header menu still says "CV".
+
 ## Still to do
 
 **Content from Kalyani**
