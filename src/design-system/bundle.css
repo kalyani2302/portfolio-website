@@ -102,16 +102,15 @@ body {
 .kw-card:hover .kw-card__title { text-decoration: underline; text-decoration-color: var(--terracotta); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .kw-card__desc { margin: var(--space-2) 0 0; font-size: 14px; line-height: 22px; }
 
-/* CoverCard: the whole cover image, with a see-through panel in the bottom-left corner. The panel is
-   85% of the page colour and blurs the image just behind it. Measured over the busiest and darkest
-   parts of the site's six cover images, without the blur: the title and description at least
-   10.1:1, the subtitle at least 5.4:1, and the terracotta title on hover at least 3.1:1 (it's large
-   text, which needs 3:1). Check new images the same way, especially dark or busy ones.
+/* CoverCard: the cover image at a wide 2.25 shape, with a panel below it for the title, subheading,
+   year and short description. The panel is 85% of the page colour; when the image zooms on hover it
+   slides a little under the panel, so the text stays readable over any image (title and description
+   at least 10.1:1, subtitle at least 5.4:1, terracotta title on hover at least 3.1:1).
    Hover works with a mouse on every device, including touch-screen laptops. */
+/* The same on every screen: the whole image at the top, at a wide shape, with the panel below it. */
 .kw-cover-card {
   --card-tone: var(--soft-pink);
-  display: block; position: relative; overflow: hidden; isolation: isolate;
-  min-height: clamp(260px, 22vw, 320px);
+  display: flex; flex-direction: column; position: relative; overflow: hidden; isolation: isolate;
   border: 1px solid var(--card-tone); border-radius: var(--radius-lg);
   color: var(--text); text-decoration: none;
   transition: border-color 200ms ease;
@@ -120,18 +119,16 @@ body {
 .kw-cover-card--sage { --card-tone: var(--sage-green); }
 .kw-cover-card--terracotta { --card-tone: var(--terracotta); }
 .kw-cover-card__image {
-  position: absolute; inset: 0; z-index: -1;
-  display: block; width: 100%; height: 100%; object-fit: cover;
+  position: relative; z-index: -1;
+  display: block; width: 100%; aspect-ratio: 2.25; object-fit: cover;
   transition: transform 600ms ease;
 }
 .kw-cover-card__panel {
-  position: absolute; left: 0; bottom: 0;
-  max-width: min(460px, 100%);
+  flex: 1;
   padding: var(--space-3) var(--space-4) 20px;
   background: color-mix(in srgb, var(--background) 85%, transparent);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
-  border-top-right-radius: var(--radius-lg);
 }
 .kw-cover-card__title { margin: 0; font-family: var(--font-accent); font-style: italic; font-size: 28px; line-height: 34px; font-weight: 400; }
 .kw-cover-card__name { display: block; transition: color 200ms ease; }
@@ -150,13 +147,6 @@ body {
 .kw-cover-card:is(:hover, :focus-visible) .kw-cover-card__image { transform: scale(1.05); }
 .kw-cover-card:is(:hover, :focus-visible) .kw-cover-card__name { color: var(--terracotta); }
 .kw-cover-card:is(:hover, :focus-visible) .kw-cover-card__arrow { opacity: 1; transform: none; }
-/* Phones: too narrow for the panel to sit over the image without hiding most of it. The whole
-   image shows at the top, at a wide shape, with the panel below it. */
-@media (max-width: 640px) {
-  .kw-cover-card { display: flex; flex-direction: column; min-height: 0; }
-  .kw-cover-card__image { position: static; height: auto; aspect-ratio: 2.25; }
-  .kw-cover-card__panel { position: static; max-width: none; border-radius: 0; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   body, .kw-section, .kw-btn, .kw-card__media img, .kw-cover-card__image, .kw-cover-card__arrow { transition: none; }

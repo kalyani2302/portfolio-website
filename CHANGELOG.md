@@ -519,6 +519,14 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - Both images are laid out so the whole swatch, bag or pouches stay in view on wide cards and on phones. All the panel text stays readable over them, with the same contrast as the other cards.
 - Removed the From Waste to Worth `coverPosition` setting, which the new image doesn't need.
 
+### 73. Work cards look the same on laptops as on phones
+
+- On every screen, each project card now looks like the phone version: the image across the top at a wide shape, with the title, subheading, year and short description in a panel below it. The panel no longer sits over the image on laptops.
+- The cards are about phone width and sit side by side: three across on a laptop, two on a tablet, one on a phone.
+- On hover the image still zooms gently, the border and title turn terracotta and the arrow appears.
+- Plain text cards (for a project without a cover image) use the phone sizes on every screen too.
+- The change is in the design system's CoverCard (`src/design-system/bundle.css`) and the card grid in `src/site.css`.
+
 ## Still to do
 
 **Content from Kalyani**

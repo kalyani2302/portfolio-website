@@ -106,10 +106,12 @@ a.work-head { display: flex; align-items: center; text-decoration: none; }
 
 /* Selected head's projects. The minimum height keeps the bar in place when switching. */
 .work-panel { min-height: calc(100vh - var(--nav-h) - var(--heads-h)); padding: var(--space-5) 0 var(--space-7); }
-.work-cards { display: grid; gap: var(--space-4); }
+/* Cards are the same shape as on a phone on every screen: about phone width each, side by side
+   (three across on a laptop, two on a tablet, one on a phone). */
+.work-cards { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); align-items: start; }
 .work-card {
-  display: grid; grid-template-columns: 5fr 7fr; gap: var(--space-5); align-items: start;
-  min-height: 240px; padding: var(--space-5);
+  display: grid; grid-template-columns: 1fr; gap: var(--space-3); align-items: start;
+  min-height: 200px; padding: var(--space-4);
   border: 1px solid var(--work-tone); border-radius: var(--radius-lg); color: var(--text); text-decoration: none;
   transition: transform 220ms ease, border-color 200ms ease;
 }
@@ -124,10 +126,10 @@ a.work-head { display: flex; align-items: center; text-decoration: none; }
 .work-card:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 .work-card .kw-eyebrow { margin-bottom: var(--space-2); }
 /* The name is in Playfair italic; the subheading is in Futura, the same size as the year */
-.work-card__title { font-family: var(--font-accent); font-style: italic; font-size: 32px; line-height: 40px; font-weight: 400; }
+.work-card__title { font-family: var(--font-accent); font-style: italic; font-size: 28px; line-height: 36px; font-weight: 400; }
 .work-card__name { display: block; }
 .work-card__sub { display: block; margin-top: var(--space-1); font-family: var(--font-display); font-style: normal; font-size: 12px; line-height: 16px; }
-.work-card__desc { max-width: var(--text-measure); font-size: 19px; line-height: 30px; }
+.work-card__desc { max-width: var(--text-measure); font-size: 17px; line-height: 28px; }
 .work-empty { padding: var(--space-5) 0; }
 /* As on cover cards, the title turns terracotta on hover or keyboard focus, with any pointer */
 .work-card__name { transition: color 200ms ease; }
@@ -136,7 +138,6 @@ a.work-head { display: flex; align-items: center; text-decoration: none; }
 
 @media (max-width: 860px) {
   .work-heads__list { justify-content: flex-start; }
-  .work-card { grid-template-columns: 1fr; gap: var(--space-3); }
 }
 @media (max-width: 640px) {
   :root { --nav-h: 57px; --heads-h: 49px; }
@@ -146,9 +147,6 @@ a.work-head { display: flex; align-items: center; text-decoration: none; }
   .work-modes .kw-mode { font-size: 17px; line-height: 24px; }
   .work-head { font-size: 15px; }
   .work-panel { padding-top: var(--space-4); padding-bottom: var(--space-6); }
-  .work-card { min-height: 200px; padding: var(--space-4); }
-  .work-card__title { font-size: 28px; line-height: 36px; }
-  .work-card__desc { font-size: 17px; line-height: 28px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .work-heads, .work-heads.project-heads, .work-head, .work-card { transition: none; }
