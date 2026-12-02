@@ -7,6 +7,7 @@ import saiseiCover from "./assets/projects/saisei/cover.webp";
 import jhappiCover from "./assets/projects/jhappi/cover.webp";
 import agninidraCover from "./assets/projects/agninidra/cover.webp";
 import fromWasteToWorthCover from "./assets/projects/from-waste-to-worth/cover.webp";
+import enoughCover from "./assets/projects/enough/cover.webp";
 
 export const person = {
   name: "Kalyani Jakhete",
@@ -290,6 +291,41 @@ export const projects = [
       "Sustainability Impact: instead of waste, disposal and pollution, the project proposes a path from waste to dye, design, product and value. A box below lists five impacts.",
       "Future Scope: a diagram linking “What can be done next?” to five ideas, beside the words “A local sustainable innovation model”.",
       "Conclusion: beedi leaf waste as a regenerative material resource, with a box listing the three outcomes: a natural textile dye, botanical surface designs and a biodegradable functional product. It ends with “Thank you!”",
+    ],
+  },
+  {
+    slug: "enough",
+    mode: "fashion",
+    category: "styling",
+    title: "Enough",
+    subtitle: "Styling project",
+    year: "2026", // PLACEHOLDER — confirm year
+    summary: "A styling and photography project about women who are done shrinking to fit others' comfort.",
+    cover: enoughCover, // the cover portrait: closed eyes painted red, and a red bindi
+    short: "Five looks about women who are done shrinking to fit others' comfort.",
+    intro:
+      "Enough (पर्याप्तम्) is about the woman who steps out every day into judgement: her clothes questioned, her body objectified, her freedom policed. Now she's done adjusting and done explaining. A voice, a protest, a reclamation: she is herself, and that is enough.",
+    facts: [
+      ["Domain", "Styling"],
+      ["Looks", "5 looks, styled with white and cream saris, jasmine and red-painted hands"],
+      ["Photography", "Kalyani Jakhete"],
+      ["Lighting", "Aniket Upsham (lighting and assistance)"],
+      ["Year", "2026"], // PLACEHOLDER — confirm year
+    ],
+    // Scrolling pages made from the project PDF (npm run pages -- <pdf> enough), one description per page.
+    pages: "enough",
+    pageAlts: [
+      "Cover: a black-and-white close-up of a woman with her eyes closed and her eyelids painted red, a red bindi and a jasmine garland, with the title Enough! by Kalyani Jakhete in red.",
+      "Mood board: the title Enough with पर्याप्तम् in Hindi and the lines “She's done shrinking to fit your comfort. Not your object. Not your opinion. She is hers, and that is enough!”, among photos labelled Empowerment, Freedom, Self-Assertion, Liberation, Vulnerability and Identity: watchful eyes, a woman dancing in white, a blurred face among red flowers, cupped hands holding a flower, a woman in orange in a sunlit room, a gull in flight, a close-up of an eye, a face wrapped in red cloth and a woman in red bridal jewellery.",
+      "Story board: a collage of mostly black-and-white and red images, including eyes, faces in shadow, a woman with very long braids, an eye inside a rose, a pattern of eyes with one pair in red, an exit sign in the dark, a woman in a red doorway, gulls in flight and a woman walking towards the sea.",
+      "Style board: a collage of jasmine across a woman's eyes, a red bindi, red lace, pearls, white fabric, a white dove, red-painted hands and feet, a woman with a red-painted face and gold jewellery, and a woman sitting hunched over a large red eye.",
+      "Concept page: the concept text on the left, and on the right a black-and-white photo of a hand painted red gripping a metal grille with a heart-shaped curl, a jasmine bracelet on the wrist.",
+      "Look 1: five photos of a model in a cream sari draped as a halter top, with a gold border, jasmine garlands across the body and down the back, and red-painted hands, posed by a carved wooden door at night.",
+      "Look 2: five photos of a model with short grey hair, in a white sari with a pink and gold border, an olive green blouse, a pearl necklace, jasmine armbands and red-painted hands, sitting and standing on stone steps.",
+      "Look 3: four photos of a model in a cream sari with a gold border and jasmine garlands. Two are black-and-white close-ups where only the red bindi and red eye make-up are in colour. In the largest, she sits in a carved wooden doorway.",
+      "Look 4: the model in a white sari with jasmine armbands and red-painted hands, standing in a carved doorway and reflected in water below. Two group photos show all five models together in their white and cream saris in front of the doorway.",
+      "Look 5: four photos of a model with short curly hair, in a white sari with a broad gold border, a gold blouse, a pearl necklace and a jasmine belt, looking out through a metal grille with red-painted hands, and standing in the carved doorway.",
+      "Credits: a black-and-white photo of two hands painted red gripping a metal grille, with the photography and lighting credits and the line “Enough — a word, a fight, a freedom!”",
     ],
   },
 ];

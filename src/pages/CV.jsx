@@ -21,6 +21,9 @@ export default function CV() {
           slug="cv"
           title={`${person.name}'s CV`}
           label={`${person.name}'s CV`}
+          alts={[
+            `${person.name}'s CV, one page: education, work experience, skills, languages, interests and achievements, with a photo of her smiling and a QR code labelled Portfolio.`,
+          ]}
           className="doc--cv"
           sizes="(max-width: 960px) 100vw, 880px"
         />
