@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { Highlight, ModeSwitch } from "../design-system/index.js";
+import { CoverCard, Highlight, ModeSwitch } from "../design-system/index.js";
 import { modes, projectsFor } from "../content.js";
 import { useCentredHead } from "../useCentredHead.js";
 import NotFound from "./NotFound.jsx";
@@ -97,23 +97,33 @@ function Segment({ mode }) {
         <section id="work-panel" className="work-panel" role="tabpanel" aria-labelledby={`tab-${head}`}>
           {items.length ? (
             <div className="work-cards">
-              {items.map((p) => (
-                <a
-                  key={p.slug}
-                  href={`/work/${p.mode}/${p.slug}`}
-                  className={`work-card work-card--${mode.tone}${p.cover ? " work-card--cover" : ""}`}
-                >
-                  {p.cover && <img className="work-card__cover" src={p.cover} alt="" loading="lazy" />}
-                  <div>
-                    <p className="kw-eyebrow">{p.year}</p>
-                    <h2 className="work-card__title">
-                      <span className="work-card__name">{p.title}</span>
-                      <Highlight className="work-card__sub">{p.subtitle}</Highlight>
-                    </h2>
-                  </div>
-                  <p className="work-card__desc">{p.summary}</p>
-                </a>
-              ))}
+              {items.map((p) =>
+                p.cover ? (
+                  // The design system's CoverCard: the whole design, and a panel in the bottom-left corner
+                  <CoverCard
+                    key={p.slug}
+                    href={`/work/${p.mode}/${p.slug}`}
+                    tone={mode.tone}
+                    image={p.cover}
+                    imagePosition={p.coverPosition}
+                    title={p.title}
+                    subtitle={p.subtitle}
+                    year={p.year}
+                    description={p.short ?? p.summary}
+                  />
+                ) : (
+                  <a key={p.slug} href={`/work/${p.mode}/${p.slug}`} className={`work-card work-card--${mode.tone}`}>
+                    <div>
+                      <p className="kw-eyebrow">{p.year}</p>
+                      <h2 className="work-card__title">
+                        <span className="work-card__name">{p.title}</span>
+                        <Highlight className="work-card__sub">{p.subtitle}</Highlight>
+                      </h2>
+                    </div>
+                    <p className="work-card__desc">{p.summary}</p>
+                  </a>
+                )
+              )}
             </div>
           ) : (
             <p className="work-empty">Projects coming soon.</p>

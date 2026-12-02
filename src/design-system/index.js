@@ -12,4 +12,5 @@ export const NavBar = K.NavBar;
 export const Section = K.Section;
 export const SectionHeader = K.SectionHeader;
 export const ProjectCard = K.ProjectCard;
+export const CoverCard = K.CoverCard;
 export const setMode = K.setMode;

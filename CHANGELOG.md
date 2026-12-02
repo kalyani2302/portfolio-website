@@ -478,6 +478,46 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 
 - The Quiet Fields card on the Work page now shows the collection's painting of a boat among lotuses, blurred behind its text, like the Gulmohar card.
 - This painting is darker, so the layer of page colour over card images is now 75% (was 70%) on every card with an image. The subheading has a contrast of at least 4.6:1, and the other text at least 8.8:1.
+- *(Blur and layer later changed, see 69.)*
+
+### 69. Card images shown more clearly
+
+- Card images on the Work page are no longer blurred, so more of each design shows.
+- The layer of page colour over them is now 60% (was 75%). That's as light as it can go while the text stays readable over the busiest parts of the Gulmohar and Quiet Fields images, with a contrast of at least 5.4:1.
+- On these cards, the subheading is now charcoal like the rest of the text, as terracotta was too faint against the sharper images.
+- Hovering over a card with an image, or selecting it with the keyboard, fades the layer away and zooms in slightly, so the whole design is visible. The year and description fade out, and the title moves up into the top-left corner on a small white see-through label, where the subheading turns terracotta. On the label, the title has a contrast of at least 9.7:1 and the subheading at least 5.1:1.
+- Touch screens have no hover, so on phones and tablets the card stays as it is until it's tapped. If motion is turned off on the device, the zoom and the title's movement are skipped.
+- *(Replaced by a corner panel, see 70.)*
+
+### 70. Card images with a corner panel
+
+- Cards with an image now show the whole design, with no layer over it. The title, subheading, year and a short description sit on a panel in the bottom-left corner instead. The panel is a see-through layer of the page colour (82%) that blurs the image just behind it, so the text is easy to read: at least 9.6:1 contrast for the title and text, and 5.1:1 for the terracotta subheading.
+- Added a short description for each card, as the full summaries were too long for the panel: "Hand-drawn prints from a childhood corner beneath two Gulmohar trees." and "Wallpapers inspired by India's golden fields and quiet waters." They're the "short" entries in `src/content.js`. Cards without one use the full summary.
+- Turned the Quiet Fields card image on its side, so the boat lies across the card and is fully visible above the panel.
+- Cards with an image are now 260–320px tall, depending on the screen width. On phones, the whole image shows at the top of the card, with the panel below it instead of over it, so the boat and the print aren't hidden.
+- On hover or keyboard focus, the image zooms in slightly, the border turns terracotta and an arrow appears after the title. Hover now works with a mouse on every device, including touch-screen laptops and the preview browser, where it didn't before.
+- *(Moved into the design system and used for every project, see 71.)*
+
+### 71. Cover cards for every project, in the design system
+
+- Every project's card on the Work page now shows a cover image with a panel in the bottom-left corner, like Gulmohar and Quiet Fields:
+  - **Saisei:** the three photos of the reversible jacket by the sea.
+  - **Jhappi:** the three photos of the Dalmatians in the final petwear.
+  - **Agninidra:** the experimental woven swatch.
+  - **From Waste to Worth:** the final natural dye shade card.
+- Each image is cropped from the project's own PDF pages. On wide cards, the Saisei and Jhappi images keep the faces in view.
+- Added a short description for each of these four cards, as the full summaries were too long for the panel. They're the "short" entries in `src/content.js`.
+- On hover or keyboard focus, the project title now turns terracotta, as well as the zoom, border and arrow. Plain text cards without an image do the same.
+- Made the panel slightly stronger, 85% (was 82%), so the terracotta title stays readable on hover over all six images: at least 3.1:1 contrast, which large text like this needs. The other text has at least 5.4:1.
+- Added the card to the design system as **CoverCard**, with its styles in `src/design-system/bundle.css`. The Work page now uses it, and the card's old styles have been removed from `src/site.css`. Only the site's own copy of the design system has changed.
+- A project without a cover image still gets a plain text card.
+
+### 72. New card images for Agninidra and From Waste to Worth
+
+- **Agninidra:** the card now shows the Experimental Swatch on the left and the armchair mockup upholstered in it on the right, on white (both from the Experimental Swatch page). The chair was lifted off the page without the sneakers mockup that overlaps its legs.
+- **From Waste to Worth:** the card now shows the eco-printed pouches in the centre of the frame, on the project's cream background (from the Eco-printing page). The word "PROCESS" is printed over the pouches' tops on that page, so the top edge fades softly into the cream instead.
+- Both images are laid out so the whole swatch, bag or pouches stay in view on wide cards and on phones. All the panel text stays readable over them, with the same contrast as the other cards.
+- Removed the From Waste to Worth `coverPosition` setting, which the new image doesn't need.
 
 ## Still to do
 
@@ -489,7 +529,6 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - [ ] Confirm that +91 is the right country code for the phone number.
 
 **Design**
-- [ ] Add images to the other project cards (Gulmohar and Quiet Fields have one).
 
 **Before publishing**
 - [ ] Replace the Futura font files with a licensed web version, or remove them so Jost takes over.

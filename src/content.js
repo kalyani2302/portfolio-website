@@ -3,6 +3,10 @@
 
 import gulmoharCover from "./assets/projects/gulmohar/cover.webp";
 import quietFieldsCover from "./assets/projects/quiet-fields/cover.webp";
+import saiseiCover from "./assets/projects/saisei/cover.webp";
+import jhappiCover from "./assets/projects/jhappi/cover.webp";
+import agninidraCover from "./assets/projects/agninidra/cover.webp";
+import fromWasteToWorthCover from "./assets/projects/from-waste-to-worth/cover.webp";
 
 export const person = {
   name: "Kalyani Jakhete",
@@ -51,7 +55,10 @@ export const modes = {
 const STAGES = ["Concept", "Research", "Process", "Development", "Final Outcome"];
 
 // Real projects only. A head with no projects shows "Projects coming soon."
-// A project with "cover" shows that image, blurred, behind its card on the Work page.
+// Each project's card on the Work page (the design system's CoverCard) shows its "cover" image, with a
+// panel in the bottom-left corner holding the title, year and "short", a brief version of the summary.
+// "coverPosition" picks which part of the image shows when it's cropped (default "center"). A project
+// without a cover gets a plain text card.
 // A project with "pages" shows its PDF pages. Without it, add "stages": { Concept: "…", Research: "…", … }
 // with text for each stage above.
 export const projects = [
@@ -64,6 +71,7 @@ export const projects = [
     year: "2026", // PLACEHOLDER — confirm year
     summary: "A hand-drawn print collection in memory of a childhood corner beneath two Gulmohar trees.",
     cover: gulmoharCover, // one of the collection's prints
+    short: "Hand-drawn prints from a childhood corner beneath two Gulmohar trees.",
     intro:
       "Inspired by a peaceful corner of a childhood farmhouse, where a small Ganesh temple stood between two big Gulmohar trees and a swing hung nearby. The place was lost to road widening, but it lives on in these prints.",
     facts: [
@@ -99,7 +107,9 @@ export const projects = [
     subtitle: "Wallpaper Design",
     year: "2026", // PLACEHOLDER — confirm year
     summary: "A hand-drawn wallpaper collection inspired by India's golden fields, floating markets and quiet waters.",
-    cover: quietFieldsCover, // the collection's lotus boat painting
+    cover: quietFieldsCover, // the collection's lotus boat painting, turned on its side
+    coverPosition: "center 72%", // shows the boat above the panel
+    short: "Wallpapers inspired by India's golden fields and quiet waters.",
     intro:
       "Quiet Fields turns the natural patterns of Indian farming into wallpapers. From golden wheat fields to the floating markets of Dal Lake and the backwaters of Kerala, the collection brings the harmony and understated beauty of rural landscapes indoors.",
     facts: [
@@ -153,6 +163,9 @@ export const projects = [
     subtitle: "Rebirth / Regeneration",
     year: "2025", // PLACEHOLDER — confirm year
     summary: "A reversible Sashiko-inspired jacket that mends old Indian indigo fabrics into a second life.",
+    cover: saiseiCover, // the three photos of the jacket by the sea
+    coverPosition: "center 30%", // keeps the faces in view
+    short: "A reversible jacket that mends old indigo fabrics into a second life.",
     intro:
       "Inspired by the Japanese philosophies of Boro and Sashiko, Saisei (再生) gives worn and discarded indigo fabrics a second life as a reversible jacket, where every patch and stitch carries memory, care and resilience.",
     facts: [
@@ -181,6 +194,9 @@ export const projects = [
     subtitle: "Fabric Manipulation",
     year: "2026", // PLACEHOLDER — confirm year
     summary: "Breathable, block-printed cotton petwear, with matching pieces for pets and their people.",
+    cover: jhappiCover, // the three photos of the Dalmatians in the final products
+    coverPosition: "center 25%", // keeps the dogs' faces in view
+    short: "Block-printed cotton petwear, with matching pieces for pets and their people.",
     intro:
       "Jhappi captures the warm, heartfelt welcome pets give us when we come home. This comfort-focused petwear brand uses pure cotton and handcrafted Indian textiles to suit India's hot climate, with coordinated pieces for pets and their people. It was created in memory of the designer's own pets, who modelled the collection.",
     facts: [
@@ -209,6 +225,8 @@ export const projects = [
     subtitle: "Weave Design",
     year: "2026", // PLACEHOLDER — confirm year
     summary: "Handwoven swatches that follow a volcano from silent pressure to fire, cooled ash and new life.",
+    cover: agninidraCover, // the experimental swatch beside the armchair mockup upholstered in it
+    short: "Handwoven swatches that follow a volcano from fire to new life.",
     intro:
       "Agninidra (अग्निनिद्रा), the slumber of fire, follows a volcano as pressure gathers in silence, bursts into fire and settles into warm earth. Its woven swatches echo that rhythm of tension, release and quiet becoming, as new life slowly unfolds from the cooled ash.",
     facts: [
@@ -242,6 +260,8 @@ export const projects = [
     subtitle: "Research",
     year: "2026", // PLACEHOLDER — confirm year
     summary: "Turning discarded tendu leaves from Solapur's beedi industry into natural dye, eco-prints and a biodegradable bowl.",
+    cover: fromWasteToWorthCover, // the eco-printed pouches, on the project's cream
+    short: "Turning discarded beedi leaves into natural dye, eco-prints and a leaf bowl.",
     intro:
       "Solapur's beedi industry discards large amounts of tendu leaf every year. This research project explores how that waste can become a resource: first as a natural dye and eco-prints for textiles, and then, once the dye has been extracted, as a biodegradable leaf bowl.",
     facts: [

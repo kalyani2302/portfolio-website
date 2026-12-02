@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"Karwaan","components":[{"name":"Button"},{"name":"TextLink"},{"name":"Highlight"},{"name":"ModeSwitch"},{"name":"NavBar"},{"name":"Section"},{"name":"SectionHeader"},{"name":"ProjectCard"}]} */
+/* @ds-bundle: {"format":4,"namespace":"Karwaan","components":[{"name":"Button"},{"name":"TextLink"},{"name":"Highlight"},{"name":"ModeSwitch"},{"name":"NavBar"},{"name":"Section"},{"name":"SectionHeader"},{"name":"ProjectCard"},{"name":"CoverCard"}]} */
 (function () {
   "use strict";
   function h() { return window.React.createElement.apply(null, arguments); }
@@ -96,9 +96,31 @@
         p.description ? h("p", { className: "kw-card__desc" }, p.description) : null));
   }
 
+  // A wide project card: the whole cover image, with a see-through panel in the bottom-left corner
+  // holding the title, subtitle, year and a short description. On hover or keyboard focus, the
+  // image zooms in slightly, the title turns terracotta and an arrow appears after it. On phones,
+  // the image sits above the panel instead.
+  // Props: href, image, imageAlt, imagePosition (CSS object-position), title, subtitle, year,
+  // description, tone ("pink" | "sage" | "terracotta", the border colour), level (heading level, default 2).
+  function CoverCard(p) {
+    var tone = p.tone || "pink";
+    return h(p.href ? "a" : "article", { className: cx("kw-cover-card", "kw-cover-card--" + tone, p.className), href: p.href },
+      h("img", {
+        className: "kw-cover-card__image", src: p.image, alt: p.imageAlt || "", loading: "lazy",
+        style: p.imagePosition ? { objectPosition: p.imagePosition } : undefined
+      }),
+      h("div", { className: "kw-cover-card__panel" },
+        h("h" + (p.level || 2), { className: "kw-cover-card__title" },
+          h("span", { className: "kw-cover-card__name" },
+            p.title, " ", h("span", { className: "kw-cover-card__arrow", "aria-hidden": "true" }, "→")),
+          p.subtitle ? h("em", { className: "kw-cover-card__sub" }, p.subtitle) : null),
+        p.year ? h("p", { className: "kw-eyebrow" }, p.year) : null,
+        p.description ? h("p", { className: "kw-cover-card__desc" }, p.description) : null));
+  }
+
   window.Karwaan = Object.assign(window.Karwaan || {}, {
     Button: Button, TextLink: TextLink, Highlight: Highlight, ModeSwitch: ModeSwitch,
     NavBar: NavBar, Section: Section, SectionHeader: SectionHeader, ProjectCard: ProjectCard,
-    setMode: setMode
+    CoverCard: CoverCard, setMode: setMode
   });
 })();
