@@ -69,7 +69,7 @@ export const projects = [
     category: "print-design",
     title: "Gulmohar",
     subtitle: "Print Design",
-    year: "2026", // PLACEHOLDER — confirm year
+    year: "2024",
     summary: "A hand-drawn print collection in memory of a childhood corner beneath two Gulmohar trees.",
     cover: gulmoharCover, // one of the collection's prints
     short: "Hand-drawn prints from a childhood corner beneath two Gulmohar trees.",
@@ -79,7 +79,7 @@ export const projects = [
       ["Domain", "Print Design"],
       ["Collection", "2 feature prints, 4 coordinates"],
       ["Motifs", "Gulmohar flowers and leaves, Asian Paradise Flycatcher, temple doorway"],
-      ["Year", "2026"], // PLACEHOLDER — confirm year
+      ["Year", "2024"],
     ],
     // Scrolling pages made from the project PDF (npm run pages -- <pdf> gulmohar), one description per page.
     pages: "gulmohar",
@@ -106,7 +106,7 @@ export const projects = [
     category: "print-design",
     title: "Quiet Fields",
     subtitle: "Wallpaper Design",
-    year: "2026", // PLACEHOLDER — confirm year
+    year: "2025",
     summary: "A hand-drawn wallpaper collection inspired by India's golden fields, floating markets and quiet waters.",
     cover: quietFieldsCover, // the collection's lotus boat painting, turned on its side
     coverPosition: "center 72%", // shows the boat above the panel
@@ -118,7 +118,7 @@ export const projects = [
       ["Theme", "Space of Joy: Everyday India"],
       ["Collection", "8 compositions"],
       ["Medium", "Hand-drawn motifs in pencil, watercolour and other media"],
-      ["Year", "2026"], // PLACEHOLDER — confirm year
+      ["Year", "2025"],
     ],
     // Scrolling pages made from the project PDF (npm run pages -- <pdf> quiet-fields), one description per page.
     pages: "quiet-fields",
@@ -162,7 +162,7 @@ export const projects = [
     category: "surface-design",
     title: "Saisei",
     subtitle: "Rebirth / Regeneration",
-    year: "2025", // PLACEHOLDER — confirm year
+    year: "2026",
     summary: "A reversible Sashiko-inspired jacket that mends old Indian indigo fabrics into a second life.",
     cover: saiseiCover, // the three photos of the jacket by the sea
     coverPosition: "center 30%", // keeps the faces in view
@@ -173,7 +173,7 @@ export const projects = [
       ["Domain", "Upcycling / Textile Application"],
       ["Material", "Discarded indigo-printed fabrics, indigo khadi"],
       ["Technique", "Sashiko-inspired embroidery, patchwork"],
-      ["Year", "2025"], // PLACEHOLDER — confirm year
+      ["Year", "2026"],
     ],
     // Scrolling pages made from the project PDF (npm run pages -- <pdf> saisei), one description per page.
     pages: "saisei",
@@ -193,7 +193,7 @@ export const projects = [
     category: "surface-design",
     title: "Jhappi",
     subtitle: "Fabric Manipulation",
-    year: "2026", // PLACEHOLDER — confirm year
+    year: "2026",
     summary: "Breathable, block-printed cotton petwear, with matching pieces for pets and their people.",
     cover: jhappiCover, // the three photos of the Dalmatians in the final products
     coverPosition: "center 25%", // keeps the dogs' faces in view
@@ -205,7 +205,7 @@ export const projects = [
       ["Products", "Petwear and matching pieces for people"],
       ["Material", "Pure cotton, handcrafted Indian textiles"],
       ["Technique", "Block printing"],
-      ["Year", "2026"], // PLACEHOLDER — confirm year
+      ["Year", "2026"],
     ],
     // Scrolling pages made from the project PDF (npm run pages -- <pdf> jhappi), one description per page.
     pages: "jhappi",
@@ -224,7 +224,7 @@ export const projects = [
     category: "weave-design",
     title: "Agninidra",
     subtitle: "Weave Design",
-    year: "2026", // PLACEHOLDER — confirm year
+    year: "2025",
     summary: "Handwoven swatches that follow a volcano from silent pressure to fire, cooled ash and new life.",
     cover: agninidraCover, // the experimental swatch beside the armchair mockup upholstered in it
     short: "Handwoven swatches that follow a volcano from fire to new life.",
@@ -236,7 +236,7 @@ export const projects = [
       ["Weaves", "Plain, herringbone, honeycomb, basket, sateen, twill and experimental"],
       ["Material", "Cotton and acrylic yarns"],
       ["Loom", "Ashford desktop loom"],
-      ["Year", "2026"], // PLACEHOLDER — confirm year
+      ["Year", "2025"],
     ],
     // Scrolling pages made from the project PDF (npm run pages -- <pdf> agninidra), one description per page.
     pages: "agninidra",
@@ -259,7 +259,7 @@ export const projects = [
     category: "craft-and-research",
     title: "From Waste to Worth",
     subtitle: "Research",
-    year: "2026", // PLACEHOLDER — confirm year
+    year: "2025",
     summary: "Turning discarded tendu leaves from Solapur's beedi industry into natural dye, eco-prints and a biodegradable bowl.",
     cover: fromWasteToWorthCover, // the eco-printed pouches, on the project's cream
     short: "Turning discarded beedi leaves into natural dye, eco-prints and a leaf bowl.",
@@ -271,7 +271,7 @@ export const projects = [
       ["Fabrics", "Cotton, cotton-silk, silk and linen"],
       ["Techniques", "Natural dyeing, eco-printing, leaf moulding"],
       ["Outcomes", "Natural dye shade card, eco-prints and a leaf bowl"],
-      ["Year", "2026"], // PLACEHOLDER — confirm year
+      ["Year", "2025"],
     ],
     // Scrolling pages made from the project PDF (npm run pages -- <pdf> from-waste-to-worth), one description per page.
     pages: "from-waste-to-worth",
@@ -299,7 +299,7 @@ export const projects = [
     category: "styling",
     title: "Enough",
     subtitle: "Styling project",
-    year: "2026", // PLACEHOLDER — confirm year
+    year: "2025",
     summary: "A styling and photography project about women who are done shrinking to fit others' comfort.",
     cover: enoughCover, // the cover portrait: closed eyes painted red, and a red bindi
     short: "Five looks about women who are done shrinking to fit others' comfort.",
@@ -310,7 +310,7 @@ export const projects = [
       ["Looks", "5 looks, styled with white and cream saris, jasmine and red-painted hands"],
       ["Photography", "Kalyani Jakhete"],
       ["Lighting", "Aniket Upsham (lighting and assistance)"],
-      ["Year", "2026"], // PLACEHOLDER — confirm year
+      ["Year", "2025"],
     ],
     // Scrolling pages made from the project PDF (npm run pages -- <pdf> enough), one description per page.
     pages: "enough",

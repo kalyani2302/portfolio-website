@@ -541,12 +541,15 @@ The project head bar is fully persistent on the Work pages. On project pages it 
 - Added Kalyani's one-page CV to the CV page, replacing "My CV will be here soon". It can be clicked to enlarge, like the project pages.
 - Rewrote the text extracted for screen readers in reading order, as the CV's two-column layout came out jumbled. The language levels, shown as dots on the CV, are included as numbers out of 5.
 
+### 76. Project years confirmed
+
+- Set each project's year, replacing the placeholders: Gulmohar 2024, Quiet Fields 2025, Agninidra 2025, From Waste to Worth 2025, Enough 2025, Jhappi 2026 and Saisei 2026 (was 2025). The years show on the Work page cards, in each project's details and on "Next project" links.
+
 ## Still to do
 
 **Content from Kalyani**
 - [ ] Confirm the title of `/flamingo-story` ("Why the flamingo?"), which is only there for screen readers.
 - [ ] Add Fashion Communication projects for Photography, Branding, and Editorial and Art Direction (Styling has Enough).
-- [ ] Confirm the project years for Saisei, Gulmohar, Quiet Fields, Agninidra, Jhappi, From Waste to Worth and Enough.
 - [ ] Confirm that +91 is the right country code for the phone number.
 
 **Design**
